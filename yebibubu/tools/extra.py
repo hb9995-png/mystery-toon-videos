@@ -375,3 +375,51 @@ def clerk(x, y, s=1.0, mood='happy', arms=(8, -8), flip=False):
     fx = -s if flip else s
     return (f'<g transform="translate({x} {y}) scale({fx} {s})">'
             f'<g transform="translate(0 105)">{b}</g><g transform="scale(1.2)">{h}</g></g>')
+
+
+def food_box(x, y, w=200, h=110, col='#F07B5A', lid='#9CCB7E'):
+    """반찬통 하나. (x, y) 왼쪽 위."""
+    return (f'<g stroke="{INK}" stroke-width="5" stroke-linejoin="round">'
+            f'<rect x="{x}" y="{y + 26}" width="{w}" height="{h - 26}" rx="14" fill="#F6FBFF"/>'
+            f'<rect x="{x + 12}" y="{y + 40}" width="{w - 24}" height="{h - 60}" rx="10" fill="{col}" stroke-width="3"/>'
+            f'<rect x="{x - 8}" y="{y}" width="{w + 16}" height="34" rx="12" fill="{lid}"/></g>')
+
+
+def food_stack(x, y, n=3):
+    """반찬통 탑. (x, y) 는 맨 아래 통의 왼쪽 아래."""
+    cols = [('#F07B5A', '#9CCB7E'), ('#F2C66B', '#96B4EE'), ('#9CCB7E', '#FFB3C1'), ('#C0392B', '#F2C66B')]
+    return ''.join(food_box(x + (i % 2) * 10, y - 110 * (i + 1), 200, 110, *cols[i % 4]) for i in range(n))
+
+
+def suitcase(x, y, w=200, h=280, col='#96B4EE', open_=False):
+    """여행 가방. (x, y) 왼쪽 위."""
+    s = (f'<g stroke="{INK}" stroke-width="5" stroke-linejoin="round">'
+         f'<path d="M{x + w * .35} {y} v -40 h {w * .3} v 40" fill="none" stroke-width="8"/>'
+         f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="26" fill="{col}"/>'
+         f'<path d="M{x + w * .3} {y + 20} V {y + h - 20} M {x + w * .7} {y + 20} V {y + h - 20}" stroke-width="4"/>'
+         f'<circle cx="{x + 30}" cy="{y + h + 14}" r="14" fill="#555"/><circle cx="{x + w - 30}" cy="{y + h + 14}" r="14" fill="#555"/></g>')
+    return s
+
+
+def palm(x, y, s=1.0):
+    """야자수. (x, y) 밑동."""
+    return (f'<g transform="translate({x} {y}) scale({s})" stroke="{INK}" stroke-width="5" stroke-linejoin="round">'
+            f'<path d="M-18 0 Q -30 -200 20 -400 L 44 -396 Q 0 -200 18 0 Z" fill="#C9A07A"/>'
+            + ''.join(f'<path transform="translate(32 -400) rotate({a})" d="M0 0 Q 90 -60 190 10 Q 90 -20 0 0 Z" fill="#7CBF6A"/>' for a in (-170, -120, -60, -10, 30, 200))
+            + '</g>')
+
+
+def sea(y=760, col='#8FD3E8', sand='#F6E2B3'):
+    """바다와 모래사장. 패널 안 70~1010."""
+    return (f'<rect x="70" y="{y}" width="940" height="160" fill="{col}"/>'
+            + ''.join(f'<path d="M{x} {y + 50} q 30 -20 60 0" fill="none" stroke="#fff" stroke-width="6"/>' for x in (130, 380, 640, 880))
+            + f'<rect x="70" y="{y + 160}" width="940" height="500" fill="{sand}"/><path d="M70 {y + 160} H 1010" stroke="{INK}" stroke-width="5"/>')
+
+
+def plane(x, y, s=1.0):
+    """비행기. (x, y) 가운데, 오른쪽으로 날아감."""
+    return (f'<g transform="translate({x} {y}) scale({s})" stroke="{INK}" stroke-width="5" stroke-linejoin="round">'
+            f'<path d="M-20 0 L -80 -90 H -40 L 40 0 Z" fill="#B9C9E8"/><path d="M-20 0 L -80 90 H -40 L 40 0 Z" fill="#B9C9E8"/>'
+            f'<path d="M-160 -26 H 140 Q 190 0 140 26 H -160 L -190 -60 H -150 Z" fill="#fff"/>'
+            f'<path d="M120 -10 h 20" stroke-width="4"/>'
+            + ''.join(f'<circle cx="{cx}" cy="-4" r="7" fill="#96B4EE" stroke-width="3"/>' for cx in (-90, -50, -10, 30, 70)) + '</g>')
