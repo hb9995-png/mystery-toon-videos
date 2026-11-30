@@ -423,3 +423,44 @@ def plane(x, y, s=1.0):
             f'<path d="M-160 -26 H 140 Q 190 0 140 26 H -160 L -190 -60 H -150 Z" fill="#fff"/>'
             f'<path d="M120 -10 h 20" stroke-width="4"/>'
             + ''.join(f'<circle cx="{cx}" cy="-4" r="7" fill="#96B4EE" stroke-width="3"/>' for cx in (-90, -50, -10, 30, 70)) + '</g>')
+
+
+def tailor(x, y, s=1.0, mood='happy', arms=(8, -8), flip=False):
+    """양복점 재단사(조연): 밤색 푸들, 회색 셔츠 + 버건디 조끼 + 목에 건 줄자."""
+    h = poodle_head(mood, col='#8E6A55', ear='#6F5040')
+    b = body(180, 160, '#D9DCE3', None, legcol='#5A4A52', arm_l=arms[0], arm_r=arms[1], paw='#8E6A55',
+             over=(f'<path d="M-90 20 L -40 160 H 40 L 90 20" fill="#8C3B4A"/>'
+                   f'<path d="M-40 -2 Q -46 80 -30 150 M 40 -2 Q 46 80 30 150" fill="none" stroke="#F2C66B" stroke-width="14"/>'
+                   f'<path d="M-40 -2 Q -46 80 -30 150 M 40 -2 Q 46 80 30 150" fill="none" stroke-width="2"/>'))
+    fx = -s if flip else s
+    return (f'<g transform="translate({x} {y}) scale({fx} {s})">'
+            f'<g transform="translate(0 105)">{b}</g><g transform="scale(1.2)">{h}</g></g>')
+
+
+def sparkle(x, y, s=1.0, col='#FFD86A'):
+    """반짝이 별."""
+    return (f'<path transform="translate({x} {y}) scale({s})" d="M0 -40 Q 6 -6 40 0 Q 6 6 0 40 Q -6 6 -40 0 Q -6 -6 0 -40 Z" '
+            f'fill="{col}" stroke="{INK}" stroke-width="4" stroke-linejoin="round"/>')
+
+
+def suit_rack(x, y, w=520, cols=('#3B4A7A', '#555A66', '#2F3550', '#7A6B5A', '#3B4A7A')):
+    """정장 걸린 행거."""
+    n = len(cols)
+    s = f'<g stroke="{INK}" stroke-width="5" stroke-linejoin="round"><path d="M{x} {y} H {x + w}" stroke-width="8"/>'
+    s += f'<path d="M{x + 10} {y} V {y + 420} M {x + w - 10} {y} V {y + 420}" stroke-width="7"/>'
+    gap = (w - 80) / max(1, n - 1)
+    for i, c in enumerate(cols):
+        cx = x + 40 + i * gap
+        s += (f'<path d="M{cx} {y} v 18"/><path d="M{cx - 40} {y + 30} L {cx} {y + 20} L {cx + 40} {y + 30} L {cx + 44} {y + 220} H {cx - 44} Z" fill="{c}"/>'
+              f'<path d="M{cx - 14} {y + 24} L {cx} {y + 90} L {cx + 14} {y + 24}" fill="#fff"/>')
+    return s + '</g>'
+
+
+def letter(x, y, w=360, h=260, rot=-5, title='첫 편지'):
+    """접힌 자국 있는 손편지. (x, y) 왼쪽 위."""
+    s = (f'<g transform="rotate({rot} {x + w / 2} {y + h / 2})" stroke="{INK}" stroke-width="5" stroke-linejoin="round">'
+         f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="14" fill="#FFF8EE"/>'
+         f'<path d="M{x} {y + h / 2} H {x + w}" stroke="#E7D7DA" stroke-width="4"/>')
+    for i in range(3):
+        s += f'<path d="M{x + 40} {y + 120 + i * 44} H {x + w - 40}" stroke="#D9C9C9" stroke-width="4"/>'
+    return s + T(x + w / 2, y + 80, title, 46, 'g', ROSE) + '</g>'
