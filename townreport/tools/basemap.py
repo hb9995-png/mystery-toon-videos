@@ -9,7 +9,15 @@ def get_tile(z,x,y,cache):
     p=f"{cache}/{z}_{x}_{y}.png"
     if not os.path.exists(p):
         req=urllib.request.Request(f"https://tile.openstreetmap.org/{z}/{x}/{y}.png",headers={"User-Agent":"dongne-report-sample/0.1 (personal content test)"})
-        open(p,'wb').write(urllib.request.urlopen(req,timeout=30).read()); time.sleep(0.2)
+        for k in range(5):
+            try:
+                data=urllib.request.urlopen(req,timeout=30).read()
+                if len(data)<100: raise IOError('empty tile')
+                break
+            except Exception:
+                if k==4: raise
+                time.sleep(2+3*k)
+        open(p+'.tmp','wb').write(data); os.replace(p+'.tmp',p); time.sleep(0.2)
     return Image.open(p).convert('RGB')
 def build(adm_nm, out_prefix, W=1080, H=1240, pad=0.06):
     d=json.load(open(os.environ.get('DONG_JSON','/home/claude/dongne/data/dong.json')))
