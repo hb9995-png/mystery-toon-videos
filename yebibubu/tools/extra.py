@@ -464,3 +464,45 @@ def letter(x, y, w=360, h=260, rot=-5, title='첫 편지'):
     for i in range(3):
         s += f'<path d="M{x + 40} {y + 120 + i * 44} H {x + w - 40}" stroke="#D9C9C9" stroke-width="4"/>'
     return s + T(x + w / 2, y + 80, title, 46, 'g', ROSE) + '</g>'
+
+
+def scarf(x, y, s=1.0, col='#E06C7A', stripe='#fff'):
+    """char(x, y, s) 목에 두른 목도리. x, y, s 는 char 에 넣은 값 그대로."""
+    ny = y + 98 * s
+    return (f'<g stroke="{INK}" stroke-width="{4.5}" stroke-linejoin="round">'
+            f'<rect x="{x - 80 * s}" y="{ny - 22 * s}" width="{160 * s}" height="{44 * s}" rx="{20 * s}" fill="{col}"/>'
+            f'<path d="M{x + 30 * s} {ny + 10 * s} l {10 * s} {110 * s} h {40 * s} l {-4 * s} {-112 * s} z" fill="{col}"/>'
+            f'<path d="M{x + 38 * s} {ny + 70 * s} h {36 * s} M {x + 40 * s} {ny + 92 * s} h {36 * s}" stroke="{stripe}" stroke-width="{6 * s}"/></g>')
+
+
+def scarf_folded(x, y, w=200, col='#E06C7A', stripe='#fff'):
+    """개어 놓은 목도리. (x, y) 왼쪽 위."""
+    h = w * .45
+    return (f'<g stroke="{INK}" stroke-width="5" stroke-linejoin="round"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="16" fill="{col}"/>'
+            f'<path d="M{x + w * .25} {y + 6} V {y + h - 6} M {x + w * .75} {y + 6} V {y + h - 6}" stroke="{stripe}" stroke-width="7"/>'
+            + ''.join(f'<path d="M{x + 14 + i * (w - 28) / 5} {y + h} v 22" stroke-width="4"/>' for i in range(6)) + '</g>')
+
+
+def gift_box(x, y, w=160, h=130, col='#96B4EE', ribbon='#FFD86A'):
+    """리본 묶은 선물 상자. (x, y) 왼쪽 위."""
+    return (f'<g stroke="{INK}" stroke-width="5" stroke-linejoin="round">'
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="{col}"/>'
+            f'<rect x="{x + w / 2 - 14}" y="{y}" width="28" height="{h}" fill="{ribbon}"/>'
+            f'<path d="M{x + w / 2} {y} c -50 -50 -70 0 0 0 c 50 -50 70 0 0 0" fill="{ribbon}"/></g>')
+
+
+def xmas_tree(x, y, s=1.0):
+    """크리스마스 나무. (x, y) 는 밑동 가운데."""
+    s_ = (f'<g transform="translate({x} {y}) scale({s})" stroke="{INK}" stroke-width="5" stroke-linejoin="round">'
+          f'<rect x="-26" y="-60" width="52" height="60" fill="#9A6B45"/>'
+          f'<path d="M-170 -60 L 0 -230 L 170 -60 Z M -140 -180 L 0 -340 L 140 -180 Z M -100 -290 L 0 -430 L 100 -290 Z" fill="#6DB37E"/>'
+          f'<path d="M0 -480 l 14 30 32 4 -24 22 6 32 -28 -16 -28 16 6 -32 -24 -22 32 -4 z" fill="#FFD86A"/>')
+    for cx, cy, c in ((-80, -90, '#E06C7A'), (60, -110, '#96B4EE'), (-40, -210, '#FFD86A'), (70, -220, '#E06C7A'), (-20, -320, '#96B4EE'), (30, -380, '#E06C7A')):
+        s_ += f'<circle cx="{cx}" cy="{cy}" r="16" fill="{c}" stroke-width="3"/>'
+    return s_ + '</g>'
+
+
+def snow(n, area, seed=1):
+    import random
+    r = random.Random(seed); x0, y0, x1, y1 = area
+    return ''.join(f'<circle cx="{r.uniform(x0, x1)}" cy="{r.uniform(y0, y1)}" r="{r.uniform(6, 13)}" fill="#fff" opacity=".9"/>' for _ in range(n))
