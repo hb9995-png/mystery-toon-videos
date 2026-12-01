@@ -189,7 +189,14 @@ def rank_slide(sp, it, page, n):
         d.text((984 - tw - 20, 1146), it['note'], font=f, fill=PAPER)
     if it['rank'] == 1:
         im.alpha_composite(stamp('1위', 240), (W - 56 - 240, 100))
+    if it.get('tease'): tease(im, it['tease'], 920)
     return im
+
+def tease(im, text, y):
+    """결론 직전 장 예고 한 줄(12/1 규칙): 빨간 알약, 오른쪽 정렬."""
+    d = ImageDraw.Draw(im); f = F(FB, 46); tw = d.textlength(text, font=f)
+    d.rounded_rectangle((1024 - tw - 60, y, 1024 - 10, y + 76), 38, fill=RED)
+    d.text((1024 - tw - 35, y + 6), text, font=f, fill=PAPER)
 
 def rank_summary(sp, n):
     im, d = head(sp, n, n, sp['tag'])
@@ -226,7 +233,8 @@ def vs_intro(sp, n):
 
 def vs_round(sp, r, k, page, n):
     im, d = head(sp, page, n, f"{k}라운드")
-    d.text((56, 120), r['title'], font=fit(d, r['title'], FB, 120, 968), fill=INK)
+    d.text((56, 120), r['title'], font=fit(d, r['title'], FB, 120, 560 if r.get('tease') else 968), fill=INK)
+    if r.get('tease'): tease(im, r['tease'], 150); d = ImageDraw.Draw(im)
     d.text((60, 280), '기준: ' + r['crit'], font=fit(d, '기준: ' + r['crit'], FBo, 36, 960), fill=MUTED)
     A, B = sp['sides']
     for j, side in enumerate((A, B)):
