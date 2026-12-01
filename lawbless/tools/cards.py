@@ -16,6 +16,8 @@ episode.json:
   {"type":"todo", "title":"이럴 땐 이렇게", "items":["할 일 1", "할 일 2", "할 일 3"]},
   {"type":"cta", "lines":["한 줄 결론", "..."]}]}
 - dur 를 안 쓰면 글 양에 따라 3~5초. 첫 장은 최소 2.8초.
+[12/1 훅·짧게 규칙] "fast":true 면 첫 장 최소 2.8초를 적용하지 않는다(dur 로 첫 장 1.5~2초, 나머지 2~3초 지정).
+  첫 장(page 0) chat 에는 계정명을 그리지 않는다. question 의 "hint" 로 '정답은 다음 장' 문구, cta 의 "title"·"items" 로 할 일 장을 겸한다.
 """
 import json, sys, os, subprocess
 from PIL import Image, ImageDraw, ImageFont
@@ -139,7 +141,7 @@ def chat_page(ep, p, page, total):
         y = bubble(g, W - 50, y, m['text'], mine, mf, 680) + 34; prev = m['from']
     top = 450 + max(70, (H - 120 - 450 - y) // 2 - 60)
     im.paste(lay.crop((0, 0, W, y)), (0, top))
-    d.text((60, H - 90), '법블레스유', font=f(FB, 34), fill=(90, 104, 125))
+    if page > 0: d.text((60, H - 90), '법블레스유', font=f(FB, 34), fill=(90, 104, 125))
     for i in range(total):
         x = W / 2 - (total - 1) * 22 + i * 44
         d.ellipse([x - 9, H - 69, x + 9, H - 51], fill=NAVY if i == page else (140, 156, 178))
@@ -155,7 +157,7 @@ def question_page(ep, p, page, total):
         d.rounded_rectangle([110, y, W - 110, y + 130], 30, fill=(40, 56, 92))
         d.text((150, y + 30), 'AB'[k], font=f(FK, 60), fill=GOLD)
         d.text((240, y + 34), p[key], font=f(FB, 54), fill=CREAM); y += 170
-    t = '댓글로 먼저 골라 보세요 ↓'; tw = d.textlength(t, font=f(FB, 46)); d.text(((W - tw) / 2, y + 60), t, font=f(FB, 46), fill=(200, 208, 225))
+    t = p.get('hint', '댓글로 먼저 골라 보세요 ↓'); tw = d.textlength(t, font=f(FB, 46)); d.text(((W - tw) / 2, y + 60), t, font=f(FB, 46), fill=(200, 208, 225))
     for i in range(total):
         x = W / 2 - (total - 1) * 22 + i * 44
         d.ellipse([x - 9, H - 69, x + 9, H - 51], fill=GOLD if i == page else (80, 92, 120))
@@ -163,9 +165,9 @@ def question_page(ep, p, page, total):
 
 def cta_page(ep, p, page, total):
     im, d = frame(page, total, ep['tag'])
-    d.text((70, 300), '정리하면', font=f(FK, 80), fill=INK)
+    d.text((70, 300), p.get('title', '정리하면'), font=f(FK, 80), fill=INK)
     y = 450
-    for i, s in enumerate(p['lines']):
+    for i, s in enumerate(p.get('items') or p['lines']):
         d.rounded_rectangle([70, y, 150, y + 80], 18, fill=NAVY); d.text((96, y + 6), str(i + 1), font=f(FK, 56), fill=GOLD)
         for l in wrap(d, s, f(FB, 52), W - 260): d.text((180, y + 6), l, font=f(FB, 52), fill=INK); y += 76
         y += 50
@@ -192,7 +194,7 @@ def story(ep, tmp):
         else:
             im = cta_page(ep, p, i, total); chars = sum(len(x) for x in p['lines']) + 40
         dur = p.get('dur') or min(5.0, max(3.0, 1.8 + chars * 0.03))
-        if i == 0: dur = max(dur, 2.8)
+        if i == 0 and not ep.get('fast'): dur = max(dur, 2.8)
         if t == 'question': dur = p.get('dur', 2.6)
         pages.append((im, dur))
     return pages
