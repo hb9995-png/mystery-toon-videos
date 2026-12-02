@@ -81,7 +81,16 @@ def todo4(s,i,n):
         d.text((205,yy+30),h,font=f(FB,50),fill=NAVY)
         left(d,205,yy+98,b,f(FR,38),GRAY,8)
     footer(d,i,n,False); return im
-R=dict(cover=cover,warn=warn,todo=todo,cta=cta,info=info,list=todo4)
+def hook(s,i,n):
+    # 12/1 규칙: 첫 화면은 질문 한 줄만. 로고·계정명·EP·쪽번호 없음.
+    im=Image.new("RGB",(W,H),NAVY); d=ImageDraw.Draw(im)
+    lines=s["title"].split("\n"); hf=f(FB,s.get("size",120)); gap=30
+    th=len(lines)*hf.size+(len(lines)-1)*gap; y=(H-th)//2-60
+    for k,line in enumerate(lines):
+        w=d.textlength(line,font=hf); d.text(((W-w)/2,y),line,font=hf,fill=GOLD if k==len(lines)-1 else "white"); y+=hf.size+gap
+    if s.get("sub"): wrap_center(d,y+50,s["sub"],f(FR,54),(220,226,238),14)
+    return im
+R=dict(hook=hook,cover=cover,warn=warn,todo=todo,cta=cta,info=info,list=todo4)
 data=json.load(open(sys.argv[1])); out=sys.argv[2]; os.makedirs(out,exist_ok=True)
 n=len(data)
 for i,s in enumerate(data,1): R[s["type"]](s,i,n).convert("RGB").save(f"{out}/{i:02d}.jpg",quality=92)
