@@ -506,3 +506,31 @@ def snow(n, area, seed=1):
     import random
     r = random.Random(seed); x0, y0, x1, y1 = area
     return ''.join(f'<circle cx="{r.uniform(x0, x1)}" cy="{r.uniform(y0, y1)}" r="{r.uniform(6, 13)}" fill="#fff" opacity=".9"/>' for _ in range(n))
+
+
+def arcade(x, y, s=1.0, col='#7C6BD6'):
+    """오락실 게임기. (x, y) 는 바닥 가운데."""
+    return (f'<g transform="translate({x} {y}) scale({s})" stroke="{INK}" stroke-width="5" stroke-linejoin="round">'
+            f'<path d="M-110 0 V -420 L -90 -470 H 90 L 110 -420 V 0 Z" fill="{col}"/>'
+            f'<rect x="-90" y="-440" width="180" height="50" rx="10" fill="#FFD86A"/>'
+            f'<rect x="-80" y="-370" width="160" height="130" rx="12" fill="#2E2A3A"/>'
+            f'<rect x="-50" y="-330" width="20" height="20" fill="#8FE38F" stroke="none"/><rect x="10" y="-300" width="20" height="20" fill="#FF8FA3" stroke="none"/>'
+            f'<rect x="-20" y="-345" width="20" height="20" fill="#96B4EE" stroke="none"/>'
+            f'<path d="M-110 -230 H 110 L 130 -180 H -130 Z" fill="#B9AEEA"/>'
+            f'<path d="M-60 -205 V -235" stroke-width="6"/><circle cx="-60" cy="-240" r="12" fill="#E06C7A"/>'
+            f'<circle cx="30" cy="-205" r="11" fill="#FFD86A"/><circle cx="66" cy="-205" r="11" fill="#8FD3C1"/></g>')
+
+
+def pixel_note(x, y, s=1.0, col='#7C6BD6'):
+    """네모난 8비트 음표."""
+    p = 10
+    cells = [(0, 4), (1, 4), (0, 5), (1, 5), (2, 0), (2, 1), (2, 2), (2, 3), (2, 4), (3, 0), (4, 1)]
+    return (f'<g transform="translate({x} {y}) scale({s})">'
+            + ''.join(f'<rect x="{cx * p}" y="{cy * p}" width="{p}" height="{p}" fill="{col}" stroke="{INK}" stroke-width="2"/>' for cx, cy in cells) + '</g>')
+
+
+def storm(x, y, s=1.0):
+    """먹구름 + 번개(싸운 분위기)."""
+    return (f'<g transform="translate({x} {y}) scale({s})" stroke="{INK}" stroke-width="5" stroke-linejoin="round">'
+            f'<path d="M-120 20 Q -150 -40 -80 -50 Q -60 -110 10 -90 Q 70 -130 100 -60 Q 160 -50 130 20 Z" fill="#8C8899"/>'
+            f'<path d="M-10 20 L -40 90 H -5 L -25 150 L 40 60 H 5 L 25 20 Z" fill="#FFD86A"/></g>')

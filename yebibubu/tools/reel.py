@@ -7,7 +7,10 @@ imgs = sorted(glob.glob(f'{src}/[0-9][0-9].jpg')); tmp = tempfile.mkdtemp(prefix
 for i, p in enumerate(imgs):
     im = Image.open(p).convert('RGB'); bgc = im.getpixel((540, 5))  # 장 배경색으로 위아래를 채운다
     c = Image.new('RGB', (1080, 1920), bgc); c.paste(im, (0, (1920 - 1350) // 2)); c.save(f'{tmp}/{i:02d}.png')
-durs = [3.0] + [4.0] * (len(imgs) - 2) + [4.5]; total = sum(durs)
+durs = [3.0] + [4.0] * (len(imgs) - 2) + [4.5]
+if os.environ.get('YEBI_DURS'):  # 2026-12-01 짧은 편: 컷 길이를 직접 준다(예: 1.8,2.5,...)
+    durs = [float(v) for v in os.environ['YEBI_DURS'].split(',')]; assert len(durs) == len(imgs), (len(durs), len(imgs))
+total = sum(durs)
 subprocess.run(['python3', f'{HERE}/bgm.py', f'{tmp}/bgm.wav', str(total + 1), seed], check=True)
 lst = ''.join(f"file '{tmp}/{i:02d}.png'\nduration {d}\n" for i, d in enumerate(durs)) + f"file '{tmp}/{len(imgs)-1:02d}.png'\n"
 open(f'{tmp}/list.txt', 'w').write(lst)

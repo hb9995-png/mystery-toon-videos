@@ -56,3 +56,8 @@
 - `yebibubu/queue/<YYYY-MM-DD>/a/`, `/b/` 에 reel.mp4, caption.txt, meta.json({"ep":N,"title":"...","posted":false,"media_id":null}) 을 넣는다. EP 번호는 used.txt 의 가장 큰 번호 다음부터 a, b 순서.
 - `used.txt` 에 `YYYY-MM-DD | epNN | 형식 | 주제 | 제목` 한 줄씩 추가한다.
 - 7일보다 오래된 queue 날짜 폴더는 git rm. yebibubu/ 밖은 건드리지 않는다.
+
+## 7. 짧은 릴스 규칙 (2026-12-01 사용자 요청, 위 내용보다 우선)
+- 첫 컷: 가장 갈등이 터진 장면 + 큰 질문 한 줄(15자 안팎). 표지 카드·계정명·EP 번호·header() 를 첫 컷에 넣지 않는다. 캡션 첫 줄도 같은 질문.
+- 결말·정답은 마지막 컷(또는 마무리 바로 앞 컷)에서만, 그 앞 컷에 "진짜 이유는…" 같은 예고 한 줄.
+- 컷 5~7장, 전체 15~25초. 에피소드 파일에 `DURS = '1.8,2.5,...'` 를 두고 `YEBI_DURS=$DURS python3 tools/reel.py ...` 로 만든다. 본보기: ep43(썰툰), ep44(밸런스 게임).
