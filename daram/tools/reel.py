@@ -30,18 +30,20 @@ def render(ep,outdir):
             t=i/FPS; img=Image.new("RGB",(W,H),CREAM); d=ImageDraw.Draw(img)
             for yy in range(0,H,90):
                 for xx in range((yy//90%2)*45,W,90): d.ellipse([xx-5,yy-5,xx+5,yy+5],fill=(250,232,200))
-            d.rounded_rectangle([60,110,W-60,200],45,fill=BROWN)
-            bf=font(True,44); lab="꿀팁다람 | 중고딩 생활 꿀팁"
-            d.text(((W-d.textlength(lab,font=bf))/2,128),lab,font=bf,fill=(255,236,200))
+            hk=bool(s.get("hook"))
+            if not hk:
+                d.rounded_rectangle([60,110,W-60,200],45,fill=BROWN)
+                bf=font(True,44); lab="꿀팁다람 | 중고딩 생활 꿀팁"
+                d.text(((W-d.textlength(lab,font=bf))/2,128),lab,font=bf,fill=(255,236,200))
             for k in range(len(slides)):
                 cx=W/2+(k-(len(slides)-1)/2)*40
                 d.ellipse([cx-9,235,cx+9,253],fill=ORANGE if k<=si else (230,210,180))
-            p=ease(t/0.35); tf=font(True,50); tw=d.textlength(s["tag"],font=tf); ty=300+(1-p)*40
+            p=1.0 if hk else ease(t/0.35); tf=font(True,50); tw=d.textlength(s["tag"],font=tf); ty=300+(1-p)*40
             d.rounded_rectangle([(W-tw)/2-40,ty,(W+tw)/2+40,ty+90],45,fill=ORANGE); d.text(((W-tw)/2,ty+12),s["tag"],font=tf,fill="white")
-            base=128 if s.get("hook") else 112
+            base=150 if hk else 112
             f=fit(d,s["title"],True,int(base*(0.85+0.15*p)),W-120)
-            y=text_c(d,450,s["title"],f,NAVY,18)
-            p2=ease((t-0.35)/0.35)
+            y=text_c(d,520 if hk else 450,s["title"],f,NAVY,18)
+            p2=1.0 if hk else ease((t-0.35)/0.35)
             if p2>0 and s.get("body"):
                 bfnt=fit(d,s["body"],False,60,W-260); lines=s["body"].split("\n")
                 lh=bfnt.size+20; ch=len(lines)*lh+80; top=y+50+(1-p2)*30
