@@ -534,3 +534,68 @@ def storm(x, y, s=1.0):
     return (f'<g transform="translate({x} {y}) scale({s})" stroke="{INK}" stroke-width="5" stroke-linejoin="round">'
             f'<path d="M-120 20 Q -150 -40 -80 -50 Q -60 -110 10 -90 Q 70 -130 100 -60 Q 160 -50 130 20 Z" fill="#8C8899"/>'
             f'<path d="M-10 20 L -40 90 H -5 L -25 150 L 40 60 H 5 L 25 20 Z" fill="#FFD86A"/></g>')
+
+
+def cabbage(x, y, s=1.0, rot=0, salted=False):
+    """배추 한 통(눕힌 모양). (x, y) 는 가운데."""
+    leaf = '#C9E59A' if not salted else '#D8E8A8'
+    return (f'<g transform="translate({x} {y}) rotate({rot}) scale({s})" stroke="{INK}" stroke-width="5" stroke-linejoin="round">'
+            f'<path d="M-110 0 Q -110 -55 -20 -60 Q 90 -62 120 -20 Q 130 0 120 20 Q 90 62 -20 60 Q -110 55 -110 0 Z" fill="#FFF6DA"/>'
+            f'<path d="M10 -60 Q 90 -62 120 -20 Q 130 0 120 20 Q 90 62 10 60 Q 40 0 10 -60 Z" fill="{leaf}"/>'
+            f'<path d="M-90 0 H 20 M -70 -25 Q -20 -20 20 -35 M -70 25 Q -20 20 20 35" fill="none" stroke-width="3"/></g>')
+
+
+def basin(x, y, w=360, col='#E06C7A', fill=None):
+    """큰 대야. (x, y) 는 바닥 가운데. fill='kimchi' 면 빨간 김치 속이 담긴다."""
+    h = w * .32
+    s = f'<g stroke="{INK}" stroke-width="5" stroke-linejoin="round">'
+    if fill == 'kimchi':
+        s += f'<ellipse cx="{x}" cy="{y - h}" rx="{w * .46}" ry="{h * .42}" fill="#D9442E"/>'
+        s += ''.join(f'<circle cx="{x + dx * w}" cy="{y - h - 6 + dy}" r="7" fill="#9CCB7E" stroke-width="2"/>' for dx, dy in ((-.2, 4), (.05, -8), (.25, 6), (-.05, 10)))
+    s += (f'<path d="M{x - w / 2} {y - h} L {x - w * .38} {y} H {x + w * .38} L {x + w / 2} {y - h} Z" fill="{col}"/>'
+          f'<ellipse cx="{x}" cy="{y - h}" rx="{w / 2}" ry="{h * .22}" fill="none" stroke-width="7"/></g>')
+    return s
+
+
+def kimchi_tub(x, y, w=220, h=160, label='', col='#E8F1F7', lid='#E06C7A', size=34):
+    """김치통. (x, y) 는 왼쪽 위."""
+    s = (f'<g stroke="{INK}" stroke-width="5" stroke-linejoin="round">'
+         f'<rect x="{x}" y="{y + 26}" width="{w}" height="{h - 26}" rx="16" fill="{col}"/>'
+         f'<rect x="{x + 10}" y="{y + h * .45}" width="{w - 20}" height="{h * .45}" rx="10" fill="#D9442E" opacity=".85" stroke="none"/>'
+         f'<rect x="{x - 8}" y="{y}" width="{w + 16}" height="38" rx="12" fill="{lid}"/></g>')
+    if label:
+        s += (f'<rect x="{x + w * .12}" y="{y + 52}" width="{w * .76}" height="{size + 22}" rx="6" fill="#fff" stroke="{INK}" stroke-width="3"/>'
+              + T(x + w / 2, y + 52 + size + 4, label, size, 'g'))
+    return s
+
+
+def red_smudge(x, y, s=1.0):
+    """얼굴·옷에 묻은 고춧가루."""
+    return (f'<g transform="translate({x} {y}) scale({s})" fill="#D9442E" opacity=".9">'
+            f'<ellipse cx="0" cy="0" rx="22" ry="12" transform="rotate(-20)"/><circle cx="30" cy="10" r="7"/><circle cx="-26" cy="14" r="5"/></g>')
+
+
+def chat_box(x, y, w, h, title, msgs, size=42):
+    """카톡 화면. msgs: ('r', 글) 내 말 / ('l', 글, 이름) 상대 / ('s', 글) 가운데 회색 안내."""
+    s = (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="46" fill="#3A3542" stroke="{INK}" stroke-width="6"/>'
+         f'<rect x="{x + 20}" y="{y + 26}" width="{w - 40}" height="{h - 52}" rx="26" fill="#BACEE0"/>'
+         f'<rect x="{x + 20}" y="{y + 26}" width="{w - 40}" height="80" rx="26" fill="#A9BFD3"/>' + T(x + w / 2, y + 82, title, 40, 'j'))
+    cy = y + 140
+    for m in msgs:
+        kind, t = m[0], m[1]
+        if kind == 's':
+            tw = len(t) * size * .8 + 50
+            s += f'<rect x="{x + w / 2 - tw / 2}" y="{cy}" width="{tw}" height="{size * .9 + 14}" rx="{(size * .9 + 14) / 2}" fill="#8EA3B7"/>'
+            s += T(x + w / 2, cy + size * .9 - 2, t, size * .72, 'g', '#fff'); cy += size * .9 + 40; continue
+        lines = t.split('\n'); bh = len(lines) * size * 1.25 + 30
+        bw = min(max(len(l) for l in lines) * size * .9 + 50, w - 160)
+        if kind == 'r':
+            bx = x + w - 44 - bw; fill = '#FFE36A'
+        else:
+            s += T(x + 132, cy + 30, m[2], 32, 'j', '#4E4A5A', 'start'); cy += 42
+            s += f'<circle cx="{x + 82}" cy="{cy + 10}" r="34" fill="#F6E2B3" stroke="{INK}" stroke-width="3"/>'
+            bx = x + 130; fill = '#fff'
+        s += f'<rect x="{bx}" y="{cy}" width="{bw}" height="{bh}" rx="26" fill="{fill}" stroke="{INK}" stroke-width="3"/>'
+        s += T(bx + bw / 2, cy + size + 6, lines, size, 'g', INK, lh=1.25)
+        cy += bh + 30
+    return s
