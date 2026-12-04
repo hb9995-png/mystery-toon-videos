@@ -599,3 +599,29 @@ def chat_box(x, y, w, h, title, msgs, size=42):
         s += T(bx + bw / 2, cy + size + 6, lines, size, 'g', INK, lh=1.25)
         cy += bh + 30
     return s
+
+
+def flower(x, y, s=1.0, col='#FFB3C1', rot=0, stem=0, dried=False):
+    """꽃 한 송이(위에서 본 모양). stem>0 이면 아래로 줄기. dried=True 면 바랜 색."""
+    if dried:
+        col = '#D9A48F'
+    st = (f'<path d="M0 0 V {stem}" stroke="{"#9C9A6A" if dried else "#6FAE6A"}" stroke-width="7"/>'
+          f'<path d="M0 {stem * .55} q 26 -20 40 -6 q -20 18 -40 6 z" fill="{"#B7B48A" if dried else "#9CCB7E"}" stroke-width="3"/>') if stem else ''
+    petals = ''.join(f'<ellipse cx="0" cy="-22" rx="16" ry="24" fill="{col}" transform="rotate({a})"/>' for a in range(0, 360, 60))
+    return (f'<g transform="translate({x} {y}) rotate({rot}) scale({s})" stroke="{INK}" stroke-width="4" stroke-linejoin="round">'
+            + st + petals + f'<circle r="13" fill="#FFE08A"/></g>')
+
+
+def bouquet(x, y, s=1.0, missing=False):
+    """신부 부케. (x, y) 는 꽃 묶음 가운데. missing=True 면 가운데 한 송이가 빠진 자리."""
+    out = (f'<g transform="translate({x} {y}) scale({s})" stroke="{INK}" stroke-width="5" stroke-linejoin="round">'
+           f'<path d="M-30 30 L -14 150 H 14 L 30 30 Z" fill="#9CCB7E"/>'
+           f'<path d="M-36 70 H 36 L 28 100 H -28 Z" fill="#FFF8F0"/><path d="M0 85 l -30 40 M 0 85 l 30 40" stroke="#FFF8F0" stroke-width="9"/>'
+           f'<path d="M0 85 l -30 40 M 0 85 l 30 40" fill="none" stroke-width="3"/></g>')
+    spots = [(-52, -8, '#FFB3C1'), (52, -8, '#FFFFFF'), (-26, -48, '#FFFFFF'), (26, -48, '#FFB3C1'), (-40, 34, '#FFD0D6'), (40, 34, '#FFD0D6'), (0, 10, '#E06C7A')]
+    for dx, dy, c in spots:
+        if missing and (dx, dy) == (0, 10):
+            out += f'<circle cx="{x}" cy="{y + 10 * s}" r="{20 * s}" fill="#6FAE6A" stroke="{INK}" stroke-width="4"/>'
+            continue
+        out += flower(x + dx * s, y + dy * s, s * .95, c)
+    return out
