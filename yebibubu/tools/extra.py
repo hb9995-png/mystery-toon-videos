@@ -625,3 +625,61 @@ def bouquet(x, y, s=1.0, missing=False):
             continue
         out += flower(x + dx * s, y + dy * s, s * .95, c)
     return out
+
+
+def drawer_chest(x, y, w=300, h=380, n=3, col='#E8C99A', open_top=False, crooked=False, inner=''):
+    """서랍장. (x, y) 왼쪽 위. open_top=True 면 맨 위 칸이 앞으로 빠져 있고 inner 를 그 안에 그린다.
+    crooked=True 면 한 칸이 삐뚤게 들어가 있다."""
+    s = (f'<g stroke="{INK}" stroke-width="5" stroke-linejoin="round">'
+         f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="{col}"/>'
+         f'<rect x="{x + 16}" y="{y + h}" width="26" height="24" fill="#9A6B45"/><rect x="{x + w - 42}" y="{y + h}" width="26" height="24" fill="#9A6B45"/>')
+    dh = (h - 30) / n
+    for i in range(n):
+        dy = y + 15 + i * dh
+        if i == 0 and open_top:
+            s += (f'<rect x="{x + 14}" y="{dy}" width="{w - 28}" height="{dh - 10}" fill="#7A5A3A"/>'
+                  f'<rect x="{x - 20}" y="{dy + 30}" width="{w + 40}" height="{dh - 10}" rx="8" fill="#F3DDB5"/>'
+                  f'<rect x="{x - 4}" y="{dy + 30}" width="{w + 8}" height="22" fill="#D9B88A"/>' + inner
+                  + f'<circle cx="{x + w / 2}" cy="{dy + 30 + dh * .62}" r="10" fill="#9A6B45"/>')
+            continue
+        rot = f' transform="rotate({-4 if (crooked and i == 1) else 0} {x + w / 2} {dy + dh / 2})"'
+        s += (f'<g{rot}><rect x="{x + 14}" y="{dy}" width="{w - 28}" height="{dh - 10}" rx="8" fill="#F3DDB5"/>'
+              f'<circle cx="{x + w / 2}" cy="{dy + dh / 2 - 5}" r="10" fill="#9A6B45"/></g>')
+    return s + '</g>'
+
+
+def screws(x, y, n=4, s=1.0):
+    """바닥에 놓인 나사들. (x, y) 첫 나사 머리."""
+    out = ''
+    for i in range(n):
+        cx = x + i * 46 * s; r = (i * 37) % 60 - 30
+        out += (f'<g transform="translate({cx} {y}) rotate({r}) scale({s})" stroke="{INK}" stroke-width="3">'
+                f'<rect x="-5" y="0" width="10" height="44" fill="#C8CCD4"/><path d="M-5 10 h10 M -5 20 h10 M -5 30 h10" stroke-width="2"/>'
+                f'<ellipse cx="0" cy="0" rx="14" ry="7" fill="#DDE1E8"/></g>')
+    return out
+
+
+def manual(x, y, w=240, h=170, rot=0, title='조립 설명서', flip=False):
+    """조립 설명서. flip=True 면 거꾸로(글씨가 뒤집힘)."""
+    t = T(x + w / 2, y + 56, title, 34, 'j', '#4E4A5A')
+    pic = (f'<rect x="{x + 30}" y="{y + 82}" width="{w * .3}" height="{h * .4}" fill="none" stroke="#9A9A9A" stroke-width="4"/>'
+           f'<path d="M{x + w * .55} {y + 90} l 40 30 M {x + w * .55} {y + 130} h 60" stroke="#9A9A9A" stroke-width="4"/>')
+    flipt = f' rotate(180 {x + w / 2} {y + h / 2})' if flip else ''
+    return (f'<g transform="rotate({rot} {x + w / 2} {y + h / 2}){flipt}">'
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8" fill="#fff" stroke="{INK}" stroke-width="5"/>' + t + pic + '</g>')
+
+
+def screwdriver(x, y, s=1.0, rot=-30, col='#E2574C'):
+    return (f'<g transform="translate({x} {y}) rotate({rot}) scale({s})" stroke="{INK}" stroke-width="4" stroke-linejoin="round">'
+            f'<rect x="-6" y="-120" width="12" height="90" fill="#C8CCD4"/><rect x="-18" y="-34" width="36" height="90" rx="14" fill="{col}"/></g>')
+
+
+def board(x, y, w=260, h=40, rot=0, col='#E8C99A'):
+    """조립 전 판자."""
+    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="{col}" stroke="{INK}" stroke-width="5" transform="rotate({rot} {x + w / 2} {y + h / 2})"/>'
+
+
+def ribbon_mess(x, y, s=1.0, col='#E06C7A'):
+    """엉킨 리본 뭉치."""
+    return (f'<g transform="translate({x} {y}) scale({s})" fill="none" stroke="{col}" stroke-width="10" stroke-linecap="round">'
+            f'<path d="M-90 0 c 40 -80 80 60 30 40 c -60 -30 40 -100 70 -30 c 30 60 -80 60 -60 0 c 20 -60 120 -40 90 30"/></g>')
