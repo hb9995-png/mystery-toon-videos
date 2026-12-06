@@ -1,0 +1,5 @@
+ - 부가가치세 신고납부기한(2기 확정 7.1~12.31분 다음 해 1.25, 간이과세자 1.1~12.31분 다음 해 1.25): 국세청 신고납부기한 https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2273&cntntsId=7694
+ - 개인사업자 부가가치세 신고 안내: 국세청 https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7693&mi=2272
+ - 1월 부가세 확정신고(홈택스) 안내: 정책브리핑 https://www.korea.kr/news/policyNewsView.do?newsId=148957887
+ - 세금 체납은 정책자금 제한 사유: EP45 출처(소상공인 정책자금 융자 공고) 참조
+확인일: 2026-12-06
