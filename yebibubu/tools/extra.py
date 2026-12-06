@@ -683,3 +683,20 @@ def ribbon_mess(x, y, s=1.0, col='#E06C7A'):
     """엉킨 리본 뭉치."""
     return (f'<g transform="translate({x} {y}) scale({s})" fill="none" stroke="{col}" stroke-width="10" stroke-linecap="round">'
             f'<path d="M-90 0 c 40 -80 80 60 30 40 c -60 -30 40 -100 70 -30 c 30 60 -80 60 -60 0 c 20 -60 120 -40 90 30"/></g>')
+
+
+def doorlock(x, y, w=150, h=300, state=None):
+    """현관 도어락 (x, y 는 왼쪽 위). state: None·'no'(빨간 X)·'ok'(초록 체크)."""
+    s = (f'<g stroke="{INK}" stroke-width="5" stroke-linejoin="round"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="20" fill="#3A3F4B"/>'
+         f'<rect x="{x + 16}" y="{y + 16}" width="{w - 32}" height="{h * .2}" rx="8" fill="{ {"no": "#FFD6D6", "ok": "#D8F5D0"}.get(state, "#CFE3F2") }"/>')
+    kw = (w - 32) / 3; kh = (h * .68 - 20) / 4
+    for r in range(4):
+        for c in range(3):
+            s += f'<rect x="{x + 16 + c * kw + 4}" y="{y + h * .28 + r * kh + 4}" width="{kw - 8}" height="{kh - 8}" rx="6" fill="#5C6372" stroke-width="2"/>'
+    s += '</g>'
+    sx, sy = x + w / 2, y + 16 + h * .1
+    if state == 'no':
+        s += f'<path d="M{sx - 18} {sy - 18} L {sx + 18} {sy + 18} M {sx + 18} {sy - 18} L {sx - 18} {sy + 18}" stroke="#D93B3B" stroke-width="8" stroke-linecap="round"/>'
+    elif state == 'ok':
+        s += f'<path d="M{sx - 20} {sy} L {sx - 4} {sy + 16} L {sx + 22} {sy - 16}" fill="none" stroke="#3E9C55" stroke-width="8" stroke-linecap="round"/>'
+    return s
