@@ -177,7 +177,8 @@ def rank_slide(sp, it, page, n):
     d.text((56, 120), f"{it['rank']}위", font=F(FB, 170), fill=RED)
     x = 56 + d.textlength(f"{it['rank']}위", font=F(FB, 170)) + 36
     d.text((x, 150), it['city'], font=F(FBo, 44), fill=MUTED)
-    d.text((x, 200), it['name'], font=fit(d, it['name'], FB, 92, 1024 - x), fill=INK)
+    mw = (W - 56 - 240 - 20 - x) if it['rank'] == 1 else (1024 - x)
+    d.text((x, 200), it['name'], font=fit(d, it['name'], FB, 92, mw), fill=INK)
     m = {'ep': sp['ep'], 'adm_nm': it['adm_nm'], 'mapkey': it['key'], 'pins': it.get('pins', [])}
     mp = rounded(map_img(m, 968, 640), 28); im.alpha_composite(mp, (56, 360))
     shadow_card(im, (56, 1030, 1024, 1250)); d = ImageDraw.Draw(im)
