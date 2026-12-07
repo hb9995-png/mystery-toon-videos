@@ -700,3 +700,51 @@ def doorlock(x, y, w=150, h=300, state=None):
     elif state == 'ok':
         s += f'<path d="M{sx - 20} {sy} L {sx - 4} {sy + 16} L {sx + 22} {sy - 16}" fill="none" stroke="#3E9C55" stroke-width="8" stroke-linecap="round"/>'
     return s
+
+
+def snowman(x, y, s=1.0, scarf_col='#E06C7A', mood='happy'):
+    """작은 눈사람. (x, y) 는 밑동 가운데."""
+    mouth = 'M-14 -118 q 14 12 28 0' if mood == 'happy' else 'M-10 -114 h 20'
+    return (f'<g transform="translate({x} {y}) scale({s})" stroke="{INK}" stroke-width="5" stroke-linejoin="round">'
+            f'<circle cx="0" cy="-60" r="60" fill="#fff"/><circle cx="0" cy="-150" r="44" fill="#fff"/>'
+            f'<circle cx="-15" cy="-158" r="5" fill="{INK}"/><circle cx="15" cy="-158" r="5" fill="{INK}"/>'
+            f'<path d="M0 -146 l 26 6 -26 6 z" fill="#F2A65A" stroke-width="3"/>'
+            f'<path d="{mouth}" fill="none" stroke-width="4"/>'
+            f'<rect x="-46" y="-112" width="92" height="20" rx="10" fill="{scarf_col}"/>'
+            f'<path d="M22 -100 l 6 44 h 18 l -4 -44 z" fill="{scarf_col}"/>'
+            f'<circle cx="0" cy="-74" r="6" fill="{INK}"/><circle cx="0" cy="-48" r="6" fill="{INK}"/></g>')
+
+
+def freezer_open(x, y, w=320, h=420, inner=''):
+    """문이 열린 냉동실(정면). (x, y) 왼쪽 위. inner 는 안쪽 칸에 그릴 것."""
+    return (f'<g stroke="{INK}" stroke-width="5" stroke-linejoin="round">'
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="20" fill="#E8EEF3"/>'
+            f'<rect x="{x + 22}" y="{y + 22}" width="{w - 44}" height="{h - 44}" rx="10" fill="#CFEFFF"/>'
+            f'<path d="M{x + 22} {y + h * .62} H {x + w - 22}" stroke="#9CC7DE" stroke-width="6"/>'
+            f'<path d="M{x + w} {y + 10} L {x + w + 110} {y + 50} V {y + h - 50} L {x + w} {y + h - 10} Z" fill="#DDE5EC"/></g>'
+            + inner
+            + ''.join(f'<path d="M{x + 40 + i * 60} {y + 34} v 18" stroke="#fff" stroke-width="5" stroke-linecap="round"/>' for i in range(int((w - 60) / 60))))
+
+
+def icebox(x, y, w=280, h=180, col='#5FB0E0'):
+    """아이스박스(뚜껑 닫힘). (x, y) 왼쪽 위."""
+    return (f'<g stroke="{INK}" stroke-width="5" stroke-linejoin="round">'
+            f'<rect x="{x}" y="{y + 40}" width="{w}" height="{h - 40}" rx="16" fill="#fff"/>'
+            f'<rect x="{x - 8}" y="{y}" width="{w + 16}" height="52" rx="14" fill="{col}"/>'
+            f'<path d="M{x + w * .3} {y} q {w * .2} -60 {w * .4} 0" fill="none" stroke-width="8"/></g>')
+
+
+def drink(x, y, s=1.0, col='#F7C8D2', top='#fff'):
+    """테이크아웃 컵 음료. (x, y) 는 컵 바닥 가운데."""
+    return (f'<g transform="translate({x} {y}) scale({s})" stroke="{INK}" stroke-width="5" stroke-linejoin="round">'
+            f'<path d="M-44 -150 L -34 0 H 34 L 44 -150 Z" fill="{col}"/>'
+            f'<rect x="-52" y="-176" width="104" height="28" rx="10" fill="{top}"/>'
+            f'<path d="M10 -176 L 26 -240" stroke-width="8"/></g>')
+
+
+def cake_slice(x, y, s=1.0, col='#FFD0D6'):
+    """접시 위 조각 케이크. (x, y) 는 접시 가운데."""
+    return (f'<g transform="translate({x} {y}) scale({s})" stroke="{INK}" stroke-width="5" stroke-linejoin="round">'
+            f'<ellipse cx="0" cy="0" rx="80" ry="20" fill="#fff"/>'
+            f'<path d="M-50 -6 L -50 -70 L 50 -96 L 50 -6 Z" fill="#FFF3D6"/><path d="M-50 -70 L 50 -96 L 50 -78 L -50 -50 Z" fill="{col}"/>'
+            f'<circle cx="20" cy="-104" r="13" fill="#E2574C"/></g>')
