@@ -748,3 +748,24 @@ def cake_slice(x, y, s=1.0, col='#FFD0D6'):
             f'<ellipse cx="0" cy="0" rx="80" ry="20" fill="#fff"/>'
             f'<path d="M-50 -6 L -50 -70 L 50 -96 L 50 -6 Z" fill="#FFF3D6"/><path d="M-50 -70 L 50 -96 L 50 -78 L -50 -50 Z" fill="{col}"/>'
             f'<circle cx="20" cy="-104" r="13" fill="#E2574C"/></g>')
+
+
+def brows(x, y, s=1.0, thick=True, flip=False):
+    """신랑(char('groom', x, y, s)) 얼굴 위에 얹는 눈썹. thick=True 면 진하게 그린 일자 눈썹."""
+    out = ''
+    for k in (-1, 1):
+        ex = x + k * 48 * s; ey = y - 50 * s
+        if thick:
+            out += (f'<path d="M{ex - 34 * s} {ey + 4 * s} Q {ex} {ey - 14 * s} {ex + 34 * s} {ey + 2 * s}" '
+                    f'stroke="#2A2020" stroke-width="{20 * s}" stroke-linecap="round" fill="none"/>')
+        else:
+            out += (f'<path d="M{ex - 22 * s} {ey + 2 * s} Q {ex} {ey - 8 * s} {ex + 22 * s} {ey}" '
+                    f'stroke="#8A5A32" stroke-width="{7 * s}" stroke-linecap="round" fill="none"/>')
+    return out
+
+
+def brush(x, y, s=1.0, rot=-30, col='#E06C7A'):
+    """메이크업 브러시. (x, y) 는 손잡이 끝."""
+    return (f'<g transform="translate({x} {y}) rotate({rot}) scale({s})" stroke="{INK}" stroke-width="5" stroke-linejoin="round">'
+            f'<rect x="-10" y="-150" width="20" height="150" rx="8" fill="{col}"/><rect x="-14" y="-185" width="28" height="38" rx="4" fill="#D9D9D9"/>'
+            f'<path d="M-14 -185 Q -22 -230 0 -250 Q 22 -230 14 -185 Z" fill="#F4E3C3"/></g>')
