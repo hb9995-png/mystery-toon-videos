@@ -21,6 +21,7 @@
 - 마지막 장은 항상 카딜로 CTA(cardealor.com).
 
 ## 3. 도구
+`cd cardealor_cop` 에서 실행한다(다른 계정도 각 폴더를 기준으로 돈다).
 - `python3 tools/cards.py tools/episodes/epNN.json /tmp/cardalor/epNN` → `01.jpg`, `02.jpg` … (1080x1350)
 - `python3 tools/slideshow.py /tmp/cardalor/epNN reel.mp4 <EP번호×101>` → 1080x1920 H.264/AAC 릴스
 - 카드 종류(`tools/cards.py` 맨 위 설명과 같다):
