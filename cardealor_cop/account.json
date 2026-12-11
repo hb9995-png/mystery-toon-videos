@@ -1,0 +1,38 @@
+{
+  "handle": "cardealor_cop",
+  "display_name": "카딜로",
+  "role": "신차 견적·구매 방식·이달의 특가·자동차 세제·출고 팁 카드뉴스",
+  "site": "https://www.cardealor.com",
+  "registered_at": "2026-12-11",
+  "registered_by": "사용자 요청 (\"아이디 cardealor_cop이고 자동화 8번째 계정 ㄱㄱ\")",
+  "status": "paused",
+  "paused_at": "2026-12-11",
+  "paused_reason": "사용자 요청 — 2026-12-11 '인스타 릴스는 잠시 멈춰 놓자'. 재개 지시 전까지 생성·게시·스케줄 등록 금지.",
+  "resume_rule": "사용자가 재개를 말할 때만 status를 active로 바꾼다.",
+  "slots": ["a", "b"],
+  "format_default": "carousel",
+  "brand": {
+    "color_primary": "#0B5E53",
+    "color_accent": "#D9480F",
+    "color_bg": "#EEF2F0",
+    "display_font": "tools/fonts/Jua.ttf"
+  },
+  "tools": {
+    "cards": "python3 tools/cards.py tools/episodes/epNN.json <outdir>",
+    "reel": "python3 tools/slideshow.py <carddir> reel.mp4 <seed>"
+  },
+  "queue": "queue/<YYYY-MM-DD>/<a|b>/",
+  "posting": {
+    "mechanism": "저장소 밖의 게시 도구(기존 7개 계정을 올리는 것과 같은 경로). 저장소에는 토큰·비밀번호를 두지 않는다.",
+    "credentials_in_repo": false,
+    "activation_needed": [
+      "인스타그램 @cardealor_cop 계정을 게시 도구에 계정으로 등록 (아이디·비밀번호 또는 인증 수단)",
+      "Meta Graph API 방식이면: 프로페셔널(비즈니스/크리에이터) 계정 전환, 연결된 페이스북 페이지, IG User ID, instagram_content_publish 권한이 있는 장기 토큰",
+      "게시 스케줄에 cardealor_cop 슬롯 추가 (지금은 하지 않음 — 사용자 재개 지시 후)"
+    ]
+  },
+  "notes": [
+    "이달의 특가는 카딜로 사이트 특가 탭 숫자를 기준으로 한다(사이트 먼저, 인스타 나중).",
+    "자사 서비스 홍보 계정이므로 광고·협찬이 들어오면 캡션 첫 줄에 '광고' 표시."
+  ]
+}
