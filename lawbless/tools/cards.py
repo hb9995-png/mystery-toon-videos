@@ -199,6 +199,105 @@ def story(ep, tmp):
         pages.append((im, dur))
     return pages
 
+# ---- [2026-12-14 노출 실험] 내레이션 이야기형 장면(1080x1350). tools/story.py 가 이 그림을 영상으로 합친다 ----
+SW, SH = 1080, 1350
+
+def _phone(c):
+    im = Image.new('RGB', (SW, SH), (226, 232, 240)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle([130, 50, 950, 1310], 70, fill=(24, 26, 34))
+    d.rounded_rectangle([150, 70, 930, 1290], 56, fill=CHATBG)
+    d.rounded_rectangle([150, 70, 930, 220], 56, fill=(160, 184, 206)); d.rectangle([150, 160, 930, 220], fill=(160, 184, 206))
+    d.text((190, 118), '‹', font=f(FB, 56), fill=INK); d.text((240, 122), c['who'], font=f(FB, 46), fill=INK)
+    app = c.get('app', '문자'); aw = d.textlength(app, font=f(FR, 32)); d.text((890 - aw, 134), app, font=f(FR, 32), fill=(70, 80, 95))
+    y = 330; mf = f(FR, 60)
+    if c.get('time'):
+        tf = f(FR, 30); tw = d.textlength(c['time'], font=tf); d.text((540 - tw / 2, y), c['time'], font=tf, fill=(80, 92, 110)); y += 70
+    for m in c['msgs']:
+        mine = m['from'] == 'me'; ls = wrap(d, m['text'], mf, 600); lh = 80
+        bw = max(d.textlength(l, font=mf) for l in ls) + 64; bh = len(ls) * lh + 40
+        x0 = 900 - bw if mine else 180
+        d.rounded_rectangle([x0, y, x0 + bw, y + bh], 30, fill=ME if mine else THEM)
+        yy = y + 18
+        for l in ls: d.text((x0 + 32, yy), l, font=mf, fill=INK); yy += lh
+        y += bh + 34
+    return im
+
+def _house(d, cx, by, s=1.0, wall=(240, 228, 206), roof=(150, 70, 60)):
+    w, h = 420 * s, 300 * s
+    d.polygon([(cx - w / 2 - 40 * s, by - h), (cx, by - h - 220 * s), (cx + w / 2 + 40 * s, by - h)], fill=roof)
+    d.rectangle([cx - w / 2, by - h, cx + w / 2, by], fill=wall, outline=INK, width=6)
+    d.rectangle([cx - 50 * s, by - 170 * s, cx + 50 * s, by], fill=(120, 84, 60), outline=INK, width=5)
+    for k in (-1, 1): d.rectangle([cx + k * 140 * s - 50 * s, by - 230 * s, cx + k * 140 * s + 50 * s, by - 140 * s], fill=(200, 226, 245), outline=INK, width=5)
+
+def _chipc(d, cx, y, s, size=48, fill=NAVY, col=(255, 255, 255)):
+    ft = f(FB, size); tw = d.textlength(s, font=ft)
+    d.rounded_rectangle([cx - tw / 2 - 34, y, cx + tw / 2 + 34, y + size + 36], (size + 36) // 2, fill=fill)
+    d.text((cx - tw / 2, y + 12), s, font=ft, fill=col)
+
+def _pic(c):
+    k = c['kind']; bg = {'night': (34, 40, 66)}.get(c.get('bg'), (244, 238, 224))
+    im = Image.new('RGB', (SW, SH), bg); d = ImageDraw.Draw(im)
+    if k == 'calendar':
+        d.rounded_rectangle([210, 260, 870, 1060], 40, fill=(255, 255, 255), outline=INK, width=8)
+        d.rounded_rectangle([210, 260, 870, 420], 40, fill=(210, 60, 60)); d.rectangle([210, 380, 870, 420], fill=(210, 60, 60))
+        for x in (330, 750): d.rounded_rectangle([x - 18, 220, x + 18, 310], 14, fill=INK)
+        t = c.get('big', ''); ft = f(FK, 150); tw = d.textlength(t, font=ft); d.text((540 - tw / 2, 540), t, font=ft, fill=INK)
+        t = c.get('small', ''); ft = f(FB, 56); tw = d.textlength(t, font=ft); d.text((540 - tw / 2, 800), t, font=ft, fill=MUTE)
+        t = c.get('top', ''); ft = f(FB, 54); tw = d.textlength(t, font=ft); d.text((540 - tw / 2, 296), t, font=ft, fill=(255, 255, 255))
+    elif k == 'movein':
+        _house(d, 540, 1000, 1.25)
+        for i, (x, y) in enumerate([(170, 1010), (860, 1030)]):
+            d.rectangle([x - 90, y - 140, x + 90, y], fill=(200, 160, 110), outline=INK, width=5); d.line([x - 90, y - 100, x + 90, y - 100], fill=INK, width=4)
+        d.rounded_rectangle([620, 120, 1010, 420], 20, fill=(255, 255, 255), outline=INK, width=6)
+        d.text((660, 150), '전입신고', font=f(FK, 60), fill=INK)
+        for j in range(3): d.line([660, 260 + j * 40, 960, 260 + j * 40], fill=(190, 190, 190), width=8)
+        d.ellipse([820, 300, 980, 460], outline=(210, 50, 50), width=10); d.text((850, 345), '완료', font=f(FK, 52), fill=(210, 50, 50))
+    elif k == 'sold':
+        _house(d, 540, 1080, 1.2)
+        d.rectangle([780, 600, 800, 1080], fill=(110, 80, 50))
+        d.rounded_rectangle([640, 470, 1010, 640], 20, fill=(210, 50, 50), outline=INK, width=6)
+        d.text((675, 505), '매매 완료', font=f(FK, 70), fill=(255, 255, 255))
+        d.text((90, 140), '?', font=f(FK, 260), fill=(180, 170, 150))
+    elif k == 'money':
+        d.rounded_rectangle([220, 380, 860, 900], 30, fill=(250, 250, 245), outline=INK, width=8)
+        d.polygon([(220, 400), (540, 680), (860, 400)], fill=(236, 232, 220), outline=INK)
+        d.line([(220, 400), (540, 680), (860, 400)], fill=INK, width=8)
+        t = c.get('big', '보증금'); ft = f(FK, 110); tw = d.textlength(t, font=ft); d.text((540 - tw / 2, 720), t, font=ft, fill=INK)
+        for x, y in [(170, 260), (900, 300), (880, 1000)]: d.text((x, y), '?', font=f(FK, 150), fill=(210, 60, 60))
+    elif k == 'boxes':
+        for x, y, s in [(330, 1080, 1.3), (720, 1080, 1.1), (520, 760, 1.0)]:
+            w, h = 300 * s, 240 * s
+            d.rectangle([x - w / 2, y - h, x + w / 2, y], fill=(205, 165, 112), outline=INK, width=6)
+            d.rectangle([x - 30, y - h, x + 30, y - h + 90 * s], fill=(235, 220, 170))
+        t = c.get('big', ''); ft = f(FK, 80); tw = d.textlength(t, font=ft); d.text((540 - tw / 2, 250), t, font=ft, fill=INK)
+    elif k == 'call':
+        d.rounded_rectangle([290, 120, 790, 1240], 60, fill=(24, 26, 34)); d.rounded_rectangle([310, 140, 770, 1220], 46, fill=(40, 64, 96))
+        t = c.get('big', '법률 상담'); ft = f(FB, 62); tw = d.textlength(t, font=ft); d.text((540 - tw / 2, 380), t, font=ft, fill=(255, 255, 255))
+        t = c.get('small', '통화 중'); ft = f(FR, 44); tw = d.textlength(t, font=ft); d.text((540 - tw / 2, 480), t, font=ft, fill=(190, 205, 225))
+        d.ellipse([440, 980, 640, 1180], fill=(220, 60, 60))
+        for r in (60, 110, 160): d.arc([800 - r, 200 - r, 800 + r, 200 + r], 300, 30, fill=(120, 140, 170), width=10)
+    elif k == 'question':
+        im = Image.new('RGB', (SW, SH), NAVY); d = ImageDraw.Draw(im); y = 380
+        for l in c['q'].split('\n'):
+            ft = f(FK, 118); tw = d.textlength(l, font=ft); d.text((540 - tw / 2, y), l, font=ft, fill=GOLD); y += 160
+        if c.get('hint'): _chipc(d, 540, y + 120, c['hint'], 48, (40, 56, 92), CREAM)
+    elif k == 'verdict':
+        im = Image.new('RGB', (SW, SH), CREAM); d = ImageDraw.Draw(im)
+        _chipc(d, 540, 70, c.get('label', '판결'), 54, NAVY, GOLD); y = 230
+        for l in c['title']:
+            ft = f(FK, 92); tw = d.textlength(l, font=ft); d.text((540 - tw / 2, y), l, font=ft, fill=INK); y += 124
+        y += 30; d.rectangle([460, y, 620, y + 10], fill=GOLD); y += 60
+        for l in c['body']:
+            ft = f(FB, 54); tw = d.textlength(l, font=ft); d.text((540 - tw / 2, y), l, font=ft, fill=NAVY); y += 80
+        y += 40; ft = f(FB, 40); ls = wrap(d, c['law'], ft, 860)
+        d.rounded_rectangle([80, y, 1000, y + len(ls) * 58 + 44], 24, fill=(234, 228, 212)); y += 22
+        for l in ls: tw = d.textlength(l, font=ft); d.text((540 - tw / 2, y), l, font=ft, fill=(90, 80, 60)); y += 58
+    if c.get('label') and k not in ('verdict',): _chipc(d, 540, 40, c['label'], 44)
+    return im
+
+def story_scene(c):
+    return _phone(c) if c['type'] == 'chat' else _pic(c)
+
 def main(epf, out):
     ep = json.load(open(epf, encoding='utf-8'))
     tmp = f"/tmp/law_{ep['ep']}"; os.makedirs(tmp, exist_ok=True)

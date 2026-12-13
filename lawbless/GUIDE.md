@@ -26,3 +26,7 @@
 - 정보 카드뉴스 대신 사연 → 판결. episode.json 에 "pages"(chat/question/verdict/todo/cta)를 쓰면 cards.py 가 이 형식으로 그린다(형식은 cards.py 맨 위).
 - 첫 장 = 상대가 한 말을 그대로 보여 주는 대화 장면 + 15자 안팎 큰 글씨 한 줄. 2~3장 전개, "이거 법적으로 누가 이길까?", 판결(확인된 조문·판례만), 할 일 1~3개, cta.
 - 영상 25~40초, 첫 장 2.8초 이상, 글 많은 장 3~5초. 캡션 첫 줄 사연, 둘째 줄 검색 키워드, 댓글 유도 한 줄, "※ 이해를 돕기 위한 가상 사례입니다." 유지.
+
+## 내레이션 이야기형 (2026-12-14~18 노출 실험, EP.68~)
+- `tools/episodes/epNN.json` 의 "cuts"(chat/pic, sub=내레이션 문장, tone) → `python3 tools/voice_build.py ep.json <tts2.py·prosody.py 폴더> <wav폴더> 1 1.1` → `python3 tools/story.py ep.json <wav폴더> out.mp4`.
+- 장면 그림은 cards.py 의 story_scene(chat 휴대폰 문자, pic: calendar/movein/sold/money/boxes/call/question/verdict). 컷 3~5초, 판결은 마지막 컷(5초 이하)에만.

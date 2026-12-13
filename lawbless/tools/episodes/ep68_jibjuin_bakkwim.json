@@ -1,0 +1,14 @@
+{"ep": 68, "seed": 748, "tag": "전세", "hook": "집 팔렸다고 나가라고?", "format": "narrated_story",
+ "cuts": [
+  {"type": "chat", "who": "새 집주인", "app": "문자", "time": "오후 9:12", "msgs": [{"from": "them", "text": "이 집 제가 샀어요."}, {"from": "them", "text": "다음 달까지\n방 빼 주세요."}], "sub": "새 집주인이라며, 다음 달까지 방을 빼 달란다.", "tone": "tense"},
+  {"type": "pic", "kind": "calendar", "top": "전세 계약 만기", "big": "D-365", "small": "아직 1년 남음", "sub": "전세 계약은 아직, 일 년이나 남았는데.", "tone": "narr"},
+  {"type": "pic", "kind": "movein", "label": "2년 전 이삿날", "sub": "이 년 전, 이사 온 날 전입신고부터 했다.", "tone": "narr"},
+  {"type": "pic", "kind": "sold", "sub": "집이 팔렸다는 말은, 아무도 해 주지 않았다.", "tone": "tense"},
+  {"type": "chat", "who": "전 집주인", "app": "문자", "msgs": [{"from": "me", "text": "집 파셨어요?"}, {"from": "them", "text": "이제 제 집 아니에요.\n새 주인한테 물어보세요."}], "sub": "전 집주인은, 이제 자기 집이 아니란다.", "tone": "plain"},
+  {"type": "chat", "who": "새 집주인", "app": "문자", "msgs": [{"from": "me", "text": "계약 기간이 남았는데요?"}, {"from": "them", "text": "계약은 전 주인이랑 하신 거잖아요."}], "sub": "새 집주인은 더했다. 계약은 전 주인이랑 한 거라고.", "tone": "tense"},
+  {"type": "pic", "kind": "money", "big": "보증금", "sub": "그럼 내 보증금은, 대체 누가 돌려주는 거지?", "tone": "scared"},
+  {"type": "pic", "kind": "boxes", "big": "이사 박스 주문…", "sub": "결국, 짐 쌀 상자부터 알아봤다.", "tone": "narr"},
+  {"type": "pic", "kind": "call", "big": "법률 상담", "small": "통화 중 02:41", "sub": "그러다 법률 상담 전화에서, 이 말을 들었다.", "tone": "narr"},
+  {"type": "pic", "kind": "question", "q": "나, 진짜\n나가야 할까?", "hint": "댓글로 먼저 골라 보세요", "sub": "나, 정말 나가야 할까?", "tone": "plain"},
+  {"type": "pic", "kind": "verdict", "label": "판결", "title": ["계약 끝날 때까지", "살 수 있다"], "body": ["전입이 먼저면 새 집주인이", "계약·보증금을 그대로 넘겨받아요"], "law": "주택임대차보호법 제3조 제1항(대항력) · 제4항(양수인의 임대인 지위 승계)", "sub": "먼저 전입했다면, 새 집주인이 계약을 그대로 이어받아요.", "tone": "relief"}
+ ]}
