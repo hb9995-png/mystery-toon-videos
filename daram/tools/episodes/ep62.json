@@ -1,0 +1,116 @@
+{
+ "ep": 62,
+ "seed": 6262,
+ "tag": "수행평가",
+ "hook": "보고서 날아가면, 끝?",
+ "send_target": "수행평가 보고서를 마감 전날 밤에 몰아 쓰는 같은 반 친구",
+ "cuts": [
+  {
+   "sub": "마감 아홉 시간 전, 수행평가 보고서가 사라졌다.",
+   "tone": "scared",
+   "scene": {
+    "bg": "night",
+    "me": "shock",
+    "laptop": "missing",
+    "clock": "23:00"
+   }
+  },
+  {
+   "sub": "일주일 전엔 진짜 열심히 했다. 다섯 장이나 썼다.",
+   "tone": "narr",
+   "scene": {
+    "bg": "day",
+    "me": "happy",
+    "laptop": "doc",
+    "cal": "D-7"
+   }
+  },
+  {
+   "sub": "근데 저장은 바탕화면에만 했다. 이름은 그냥, 새 문서.",
+   "tone": "plain",
+   "scene": {
+    "bg": "day",
+    "me": "smug",
+    "laptop": "desktop"
+   }
+  },
+  {
+   "sub": "어젯밤, 컴퓨터가 업데이트를 하더니 혼자 꺼졌다.",
+   "tone": "tense",
+   "scene": {
+    "bg": "night",
+    "me": "sleepy",
+    "laptop": "update"
+   }
+  },
+  {
+   "sub": "다시 켜 보니까, 바탕화면에 내 보고서가 없었다.",
+   "tone": "tense",
+   "scene": {
+    "bg": "night",
+    "me": "worry",
+    "laptop": "empty"
+   }
+  },
+  {
+   "sub": "괜찮아. 학교에서 USB에 옮겨 둔 게 있잖아.",
+   "tone": "relief",
+   "scene": {
+    "bg": "night",
+    "me": "relief",
+    "usb": true
+   }
+  },
+  {
+   "sub": "그런데 USB 안에 있던 건, 사흘 전에 반만 쓴 파일이었다.",
+   "tone": "scared",
+   "scene": {
+    "bg": "night",
+    "me": "shock",
+    "laptop": "half"
+   }
+  },
+  {
+   "sub": "단톡방에 물었다. 혹시 내가 보낸 파일 가진 사람 있어?",
+   "tone": "plain",
+   "scene": {
+    "bg": "night",
+    "me": "worry",
+    "phone": [
+     "혹시 내 보고서 파일",
+     "가진 사람 있어?? ㅠㅠ",
+     "(읽음 23)"
+    ]
+   }
+  },
+  {
+   "sub": "답은 없었다. 결국 밤 열두 시, 처음부터 다시 썼다.",
+   "tone": "tense",
+   "scene": {
+    "bg": "night",
+    "me": "cry",
+    "laptop": "blank",
+    "clock": "00:00"
+   }
+  },
+  {
+   "sub": "그때 다람이가 그랬다. 너 같은 애들 진짜 많다고.",
+   "tone": "soft",
+   "scene": {
+    "bg": "night",
+    "me": "worry",
+    "daram": true,
+    "say": "너 같은 애\n진짜 많아!"
+   }
+  },
+  {
+   "sub": "정답은, 자동 저장 문서에 쓰고 나한테 보내 두기!",
+   "tone": "bright",
+   "scene": {
+    "bg": "tip",
+    "daram": true,
+    "say": "자동 저장 문서에 쓰고\n끝날 때마다 나한테 보내기!"
+   }
+  }
+ ]
+}

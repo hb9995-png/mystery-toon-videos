@@ -99,8 +99,170 @@ def music(path,dur,seed):
     out=out/np.max(np.abs(out))*0.8
     with wave.open(path,"w") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((out*32767).astype(np.int16).tobytes())
+# ---------- 내레이션 이야기형 (2026-12-14~18 노출 실험) ----------
+# episode.json 에 "cuts" 가 있으면 이야기형: python3 reel.py ep.json out.mp4 seed <wav폴더>
+# cuts[i] = {"sub": 내레이션(자막), "tone":.., "scene": {"bg":night|day|tip, "me":표정, "laptop":화면, "clock":"23:00",
+#            "cal":"D-7", "usb":true, "phone":[말풍선..], "daram":true, "say":"다람이 말"}}
+PX,PY,PW,PH=0,230,1080,1350
+RED=(214,48,49); INK=(40,36,48)
+def wrap(d,s,f,maxw):
+    out=[];cur=""
+    for w in s.split(" "):
+        t=(cur+" "+w).strip()
+        if d.textlength(t,font=f)<=maxw: cur=t
+        else: out.append(cur); cur=w
+    if cur: out.append(cur)
+    return out
+def _ctext(d,cx,y,s,f,col):
+    for ln in s.split("\n"):
+        d.text((cx-d.textlength(ln,font=f)/2,y),ln,font=f,fill=col); y+=f.size+12
+def draw_me(d,cx,cy,expr):
+    skin=(255,224,196); hair=(58,40,32); hood=(96,128,196)
+    d.rounded_rectangle([cx-210,cy+120,cx+210,cy+520],120,fill=hood)            # 몸(후드티)
+    d.polygon([(cx-70,cy+130),(cx+70,cy+130),(cx,cy+230)],fill=(240,240,245))   # 셔츠 깃
+    d.ellipse([cx-160,cy-170,cx+160,cy+150],fill=skin)                          # 얼굴
+    d.chord([cx-175,cy-195,cx+175,cy+120],180,360,fill=hair)                    # 머리
+    d.pieslice([cx-180,cy-160,cx-60,cy+120],90,270,fill=hair); d.pieslice([cx+60,cy-160,cx+180,cy+120],270,90,fill=hair)
+    d.ellipse([cx-120,cy+30,cx-70,cy+60],fill=(255,180,170)); d.ellipse([cx+70,cy+30,cx+120,cy+60],fill=(255,180,170))
+    ex=[cx-60,cx+60]; ey=cy-10; K=(30,30,40)
+    if expr in("shock",):
+        for x in ex: d.ellipse([x-32,ey-38,x+32,ey+38],fill="white",outline=K,width=5); d.ellipse([x-9,ey-9,x+9,ey+9],fill=K)
+        d.ellipse([cx-28,cy+60,cx+28,cy+120],fill=(120,40,50))
+        for k in range(3): d.line([cx+190+k*10,cy-150+k*55,cx+240+k*14,cy-170+k*55],fill=K,width=8)
+        d.ellipse([cx-190,cy-90,cx-160,cy-40],fill=(120,190,255))
+    elif expr in("happy","relief"):
+        for x in ex: d.arc([x-30,ey-25,x+30,ey+25],200,340,fill=K,width=8)
+        d.chord([cx-50,cy+45,cx+50,cy+115],0,180,fill=(120,40,50))
+        if expr=="relief": d.text((cx+180,cy-200),"휴~",font=font(True,70),fill=(255,255,255))
+    elif expr=="smug":
+        for x in ex: d.line([x-28,ey,x+28,ey],fill=K,width=8)
+        d.arc([cx-45,cy+40,cx+45,cy+100],20,160,fill=K,width=7)
+        for sx,sy in((cx+200,cy-140),(cx+240,cy-60)): d.polygon([(sx,sy-26),(sx+8,sy-8),(sx+26,sy),(sx+8,sy+8),(sx,sy+26),(sx-8,sy+8),(sx-26,sy),(sx-8,sy-8)],fill=(255,210,80))
+    elif expr=="sleepy":
+        for x in ex: d.arc([x-28,ey-10,x+28,ey+25],20,160,fill=K,width=7)
+        d.ellipse([cx-15,cy+70,cx+15,cy+95],fill=(120,40,50)); d.text((cx+170,cy-230),"Zzz",font=font(True,80),fill=(220,230,255))
+    elif expr in("worry","cry"):
+        for x in ex: d.ellipse([x-14,ey-14,x+14,ey+14],fill=K)
+        d.line([ex[0]-35,ey-60,ex[0]+25,ey-40],fill=K,width=7); d.line([ex[1]+35,ey-60,ex[1]-25,ey-40],fill=K,width=7)
+        pts=[(cx-50+k*10,cy+90+(8 if k%2 else -8)) for k in range(11)]; d.line(pts,fill=K,width=6)
+        if expr=="cry":
+            for x in ex: d.rounded_rectangle([x-12,ey+10,x+12,ey+170],12,fill=(120,190,255))
+        else: d.ellipse([cx+150,cy-110,cx+185,cy-55],fill=(120,190,255))
+def draw_laptop(d,x0,y0,x1,y1,kind,desk):
+    d.rounded_rectangle([x0,y0,x1,y1],22,fill=(60,60,72)); sx0,sy0,sx1,sy1=x0+18,y0+18,x1-18,y1-18
+    d.polygon([(x0-40,desk),(x1+40,desk),(x1+10,y1),(x0-10,y1)],fill=(150,150,165))
+    if kind in("desktop","empty","update"):
+        d.rectangle([sx0,sy0,sx1,sy1],fill=(70,130,220))
+    else: d.rectangle([sx0,sy0,sx1,sy1],fill="white")
+    f=font(True,40); fs=font(False,30); cx=(sx0+sx1)/2
+    if kind=="missing":
+        d.ellipse([cx-60,sy0+40,cx+60,sy0+160],fill=RED); d.line([cx-28,sy0+72,cx+28,sy0+128],fill="white",width=12); d.line([cx+28,sy0+72,cx-28,sy0+128],fill="white",width=12)
+        _ctext(d,cx,sy0+190,"파일을 찾을 수\n없습니다",f,INK)
+    elif kind in("doc","half","blank"):
+        d.text((sx0+30,sy0+25),"수행평가 보고서" if kind!="blank" else "",font=f,fill=INK)
+        n={"doc":7,"half":3,"blank":0}[kind]
+        for k in range(n): d.rounded_rectangle([sx0+30,sy0+95+k*32,sx1-30-(120 if k==n-1 else 0),sy0+111+k*32],8,fill=(200,205,215))
+        if kind=="doc": d.text((sx1-130,sy1-50),"5쪽",font=fs,fill=(120,120,130))
+        if kind=="half": d.rounded_rectangle([sx0+30,sy1-75,sx1-30,sy1-20],12,fill=(255,236,200)); _ctext(d,cx,sy1-70,"사흘 전 · 절반",fs,RED)
+        if kind=="blank": d.rectangle([sx0+30,sy0+40,sx0+36,sy0+95],fill=INK); d.text((sx1-150,sy1-50),"0쪽",font=fs,fill=(120,120,130))
+    elif kind in("desktop","empty"):
+        for k in range(3):
+            ix=sx0+40; iy=sy0+30+k*90; d.rounded_rectangle([ix,iy,ix+55,iy+60],8,fill=(255,214,102)); d.text((ix+70,iy+12),["사진","게임","다운로드"][k],font=fs,fill="white")
+        ix=sx1-190; iy=sy0+60
+        if kind=="desktop":
+            d.rounded_rectangle([ix+40,iy,ix+110,iy+85],8,fill="white"); d.rectangle([ix+52,iy+20,ix+98,iy+26],fill=(160,170,190)); d.rectangle([ix+52,iy+38,ix+98,iy+44],fill=(160,170,190))
+            _ctext(d,ix+75,iy+100,"새 문서",fs,"white")
+        else:
+            d.rounded_rectangle([ix+40,iy,ix+110,iy+85],8,outline="white",width=4); _ctext(d,ix+75,iy+10,"?",font(True,56),"white")
+    elif kind=="update":
+        _ctext(d,cx,sy0+60,"업데이트 중...\n끄지 마세요",f,"white")
+        d.rounded_rectangle([sx0+50,sy1-80,sx1-50,sy1-50],15,fill=(40,80,160)); d.rounded_rectangle([sx0+50,sy1-80,sx0+50+(sx1-sx0-100)*.37,sy1-50],15,fill="white")
+def draw_scene(sc,char,t):
+    img=Image.new("RGB",(PW,PH)); d=ImageDraw.Draw(img); bg=sc.get("bg","day"); desk=1020
+    if bg=="tip":
+        for y in range(PH): d.line([0,y,PW,y],fill=(255,int(236-30*y/PH),int(200-60*y/PH)))
+    else:
+        wall=(48,58,104) if bg=="night" else (255,236,200)
+        d.rectangle([0,0,PW,PH],fill=wall)
+        d.rounded_rectangle([70,80,400,380],20,fill=(22,28,60) if bg=="night" else (150,205,255),outline=(240,240,240),width=14)
+        d.line([235,80,235,380],fill=(240,240,240),width=10)
+        if bg=="night":
+            d.ellipse([110,120,190,200],fill=(255,240,170)); d.ellipse([135,110,205,185],fill=(22,28,60))
+            for sx,sy in((300,140),(330,260),(150,300)): d.ellipse([sx-5,sy-5,sx+5,sy+5],fill="white")
+        else: d.ellipse([280,120,370,210],fill=(255,210,80))
+    me=sc.get("me"); side=any(k in sc for k in("laptop","phone","usb","daram"))
+    if me: draw_me(d,300 if side else PW//2,600,me)
+    if bg!="tip": d.rectangle([0,desk,PW,PH],fill=(170,118,78)); d.rectangle([0,desk,PW,desk+24],fill=(196,140,96))
+    if sc.get("laptop"): draw_laptop(d,520,640,1040,desk-40,sc["laptop"],desk)
+    if sc.get("clock"):
+        d.rounded_rectangle([700,90,1010,230],24,fill=(30,30,36)); _ctext(d,855,100,sc["clock"],font(True,96),(255,80,80))
+    if sc.get("cal"):
+        d.rectangle([760,80,1000,320],fill="white"); d.rectangle([760,80,1000,140],fill=RED); _ctext(d,880,160,sc["cal"],font(True,100),INK)
+    if sc.get("usb"):
+        d.rounded_rectangle([600,560,960,760],40,fill=(80,170,120)); d.rectangle([960,610,1050,710],fill=(200,200,210)); d.rectangle([985,635,1010,655],fill=(120,120,130)); d.rectangle([985,665,1010,685],fill=(120,120,130))
+        _ctext(d,780,620,"USB",font(True,80),"white")
+        for sx,sy in((620,500),(1000,520)): d.polygon([(sx,sy-30),(sx+9,sy-9),(sx+30,sy),(sx+9,sy+9),(sx,sy+30),(sx-9,sy+9),(sx-30,sy),(sx-9,sy-9)],fill=(255,230,120))
+    if sc.get("phone"):
+        d.rounded_rectangle([560,250,1020,1240],50,fill=(30,30,36)); d.rounded_rectangle([585,300,995,1190],30,fill=(186,206,224))
+        d.text((610,320),"3반 단톡방",font=font(True,38),fill=INK); y=440
+        for m in sc["phone"]:
+            if m.startswith("("): _ctext(d,790,y+10,m.strip("()"),font(False,32),(90,90,100)); y+=70; continue
+            fm=font(True,38); w=d.textlength(m,font=fm); d.rounded_rectangle([970-w-40,y,970,y+70],30,fill=(255,235,51)); d.text((970-w-20,y+12),m,font=fm,fill=INK); y+=95
+    if sc.get("daram"):
+        cs=520 if me else 620; c=char.resize((cs,int(cs*char.height/char.width)))
+        c=c.rotate(4*math.sin(2*math.pi*t*0.8),resample=Image.BICUBIC,expand=True)
+        x=PW-c.width-20 if me else (PW-c.width)//2; y=PH-c.height-40+int(12*math.sin(2*math.pi*t*1.6))
+        img.paste(c,(x,y),c)
+        if sc.get("say"):
+            fs=fit(d,sc["say"],True,66 if not me else 58,(PW-120) if not me else 470)
+            lines=sc["say"].split("\n"); bw=max(d.textlength(l,font=fs) for l in lines)+80; bh=len(lines)*(fs.size+12)+60
+            bx=(PW-bw)/2 if not me else PW-bw-40; by=120 if not me else 160
+            d.rounded_rectangle([bx,by,bx+bw,by+bh],40,fill="white",outline=BROWN,width=6)
+            d.polygon([(bx+bw/2-30,by+bh-3),(bx+bw/2+30,by+bh-3),(bx+bw/2+10,by+bh+60)],fill="white")
+            _ctext(d,bx+bw/2,by+30,sc["say"],fs,BROWN)
+    return img
+def story(ep,vdir,out,seed):
+    SR=44100; char=Image.open(os.path.join(HERE,"..","assets","daram.png")); voice=[]; durs=[]
+    for i,c in enumerate(ep["cuts"]):
+        p=f"{vdir}/{i:02d}.wav" if vdir else ""
+        if p and os.path.exists(p):
+            w=wave.open(p); a=np.frombuffer(w.readframes(w.getnframes()),np.int16).astype(np.float64)/32767; sr=w.getframerate()
+            if sr!=SR: a=np.interp(np.arange(int(len(a)*SR/sr))*sr/SR,np.arange(len(a)),a)
+        else: a=np.zeros(int(SR*c.get("dur",3.8)))
+        dd=min(5.0,max(3.0,len(a)/SR+0.45)); durs.append(dd); voice.append(a)
+    total=sum(durs); tmp=tempfile.mkdtemp(); fr=os.path.join(tmp,"f"); os.makedirs(fr); n=0
+    for i,c in enumerate(ep["cuts"]):
+        N=int(round(durs[i]*FPS)); z0,z1=(1.0,1.08) if i%2==0 else (1.08,1.0); dx=(-1)**i*30
+        for k in range(N):
+            t=k/FPS; u=k/max(1,N-1); z=z0+(z1-z0)*u
+            panel=draw_scene(c["scene"],char,t) if (c["scene"].get("daram") or k==0) else panel0
+            if k==0: panel0=panel
+            cw,ch=PW/z,PH/z; ox=(PW-cw)/2+dx*(u-.5); oy=(PH-ch)/2
+            view=panel.crop((int(ox),int(oy),int(ox+cw),int(oy+ch))).resize((PW,PH),Image.BILINEAR)
+            img=Image.new("RGB",(W,H),CREAM); img.paste(view,(PX,PY)); d=ImageDraw.Draw(img)
+            if i==0:
+                hf=fit(d,ep["hook"],True,120,W-80); d.text(((W-d.textlength(ep["hook"],font=hf))/2,(PY-hf.size)/2-14),ep["hook"],font=hf,fill=RED)
+            else:
+                tf=font(False,40); tg="#"+ep.get("tag",""); d.text((W-50-d.textlength(tg,font=tf),90),tg,font=tf,fill=(150,120,90))
+            sf=font(True,58); lines=wrap(d,c["sub"],sf,990)[:2]; y=PY+PH+50+(0 if len(lines)==2 else 45)
+            for ln in lines: d.text(((W-d.textlength(ln,font=sf))/2,y),ln,font=sf,fill=INK); y+=86
+            img.save(f"{fr}/{n:05d}.png"); n+=1
+    total=n/FPS; v=np.zeros(int(SR*(total+.2))); t=0
+    for a,dd in zip(voice,durs):
+        s=int((t+.1)*SR); L=min(len(a),len(v)-s,int((dd-.12)*SR)); v[s:s+L]+=a[:L]; t+=dd
+    mw=os.path.join(tmp,"m.wav"); music(mw,total,seed)
+    m=wave.open(mw); bg=np.frombuffer(m.readframes(m.getnframes()),np.int16).astype(np.float64)/32767
+    bg=np.pad(bg,(0,max(0,len(v)-len(bg))))[:len(v)]
+    env=np.convolve((np.abs(v)>.02).astype(float),np.ones(int(SR*.4))/(SR*.4),"same"); env=np.clip(env*3,0,1)
+    mix=v*0.95+bg*(0.30-0.20*env); mix=mix/max(1e-6,np.abs(mix).max())*0.92
+    aw=os.path.join(tmp,"a.wav")
+    with wave.open(aw,"w") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix*32767).astype(np.int16).tobytes())
+    subprocess.run(["ffmpeg","-y","-loglevel","error","-framerate",str(FPS),"-i",f"{fr}/%05d.png","-i",aw,"-c:v","libx264","-preset","veryfast","-crf","21","-pix_fmt","yuv420p","-c:a","aac","-b:a","160k","-ar","44100","-shortest","-movflags","+faststart",out],check=True)
+    return total
 if __name__=="__main__":
     ep=json.load(open(sys.argv[1])); out=sys.argv[2]; seed=int(sys.argv[3]) if len(sys.argv)>3 else 1
+    if "cuts" in ep:
+        print("ok",out,round(story(ep,sys.argv[4] if len(sys.argv)>4 else None,out,seed),1)); sys.exit(0)
     tmp=tempfile.mkdtemp(); fr=os.path.join(tmp,"f"); os.makedirs(fr)
     dur=render(ep,fr); wav=os.path.join(tmp,"m.wav"); music(wav,dur,seed)
     subprocess.run(["ffmpeg","-y","-loglevel","error","-framerate",str(FPS),"-i",f"{fr}/%05d.png","-i",wav,"-c:v","libx264","-preset","veryfast","-crf","21","-pix_fmt","yuv420p","-c:a","aac","-b:a","160k","-shortest","-movflags","+faststart",out],check=True)
