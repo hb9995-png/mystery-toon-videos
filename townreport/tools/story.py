@@ -35,7 +35,7 @@ def scene_two(sp, c):
     return im
 
 def scene_line(sp, c):
-    st = sp['stations']; im = Image.new('RGBA', (IW, IH), PAPER + (255,)); d = ImageDraw.Draw(im)
+    st = c.get('stations', sp['stations']); im = Image.new('RGBA', (IW, IH), PAPER + (255,)); d = ImageDraw.Draw(im)
     if c.get('title'): d.text((60, 40), c['title'], font=fit(d, c['title'], FB, 78, 960), fill=INK)
     x = 330; y0 = 210; gap = (IH - y0 - 90) / (len(st) - 1)
     d.line((x, y0, x, y0 + gap * (len(st) - 1)), fill=(214, 46, 60), width=22)
