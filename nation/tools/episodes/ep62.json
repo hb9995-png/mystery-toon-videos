@@ -1,0 +1,97 @@
+[
+ {
+  "type": "hook",
+  "title": "가게 접으면\n통장도 다 뺏기나?",
+  "size": 104
+ },
+ {
+  "type": "scene",
+  "label": "십오 년 전",
+  "prop": "shop",
+  "ptxt": "동네 김밥",
+  "big": "동네에서 십오 년,\n김밥집 사장이었어요"
+ },
+ {
+  "type": "scene",
+  "label": "새벽 다섯 시",
+  "prop": "shop",
+  "ptxt": "동네 김밥",
+  "big": "단골 이름은\n다 외웠죠"
+ },
+ {
+  "type": "scene",
+  "label": "올봄",
+  "prop": "closed",
+  "ptxt": "동네 김밥",
+  "big": "건물이 재건축에\n들어갔어요"
+ },
+ {
+  "type": "scene",
+  "label": "가게 정리 후",
+  "prop": "paper",
+  "ptxt": "대출 상환 안내",
+  "big": "남은 건\n대출 몇 개뿐"
+ },
+ {
+  "type": "scene",
+  "label": "두 달 뒤",
+  "prop": "bank",
+  "ptxt": "출금이\n제한되었습니다",
+  "big": "통장이 하나씩\n막혔어요",
+  "dark": true
+ },
+ {
+  "type": "scene",
+  "label": "그날 밤",
+  "prop": "book",
+  "ptxt": "오래된 증서",
+  "big": "서랍에서 나온\n증서 하나",
+  "dark": true
+ },
+ {
+  "type": "scene",
+  "label": "십 년 전",
+  "prop": "",
+  "big": "아내가 억지로\n들게 한 거였죠",
+  "size": 84
+ },
+ {
+  "type": "scene",
+  "label": "",
+  "prop": "",
+  "big": "이것도 결국\n다 뺏기겠지...",
+  "size": 92,
+  "dark": true
+ },
+ {
+  "type": "scene",
+  "label": "딸의 전화",
+  "prop": "phone",
+  "ptxt": "아빠\n그거 해지하지 마!",
+  "big": "딸이 다급하게\n전화했어요"
+ },
+ {
+  "type": "scene",
+  "label": "",
+  "prop": "",
+  "big": "\"아빠, 그건 그냥\n적금이 아니야\"",
+  "size": 88
+ },
+ {
+  "type": "scene",
+  "label": "",
+  "prop": "",
+  "big": "빚이 있어도\n지켜지는 돈이\n있었어요",
+  "size": 88,
+  "dark": true
+ },
+ {
+  "type": "scene",
+  "label": "",
+  "prop": "answer",
+  "big": "노란우산공제\n폐업 공제금은 압류 금지",
+  "size": 66,
+  "dark": true,
+  "button": "프로필 링크 → 무료 확인"
+ }
+]

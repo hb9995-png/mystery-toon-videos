@@ -90,7 +90,58 @@ def hook(s,i,n):
         w=d.textlength(line,font=hf); d.text(((W-w)/2,y),line,font=hf,fill=GOLD if k==len(lines)-1 else "white"); y+=hf.size+gap
     if s.get("sub"): wrap_center(d,y+50,s["sub"],f(FR,54),(220,226,238),14)
     return im
-R=dict(hook=hook,cover=cover,warn=warn,todo=todo,cta=cta,info=info,list=todo4)
+def _prop(d,kind,txt,dark):
+    # 12/14 내레이션 이야기용 소품 그림(도형으로 단순하게)
+    cx,top=W//2,330
+    if kind in("shop","closed"):
+        d.rectangle([200,top+120,880,top+640],fill=(236,228,210)); d.rectangle([200,top+120,880,top+150],fill=(120,90,60))
+        for k in range(8):
+            d.rectangle([200+k*85,top+150,200+(k+1)*85,top+250],fill=RED if k%2==0 else (250,250,250))
+        d.rectangle([260,top+300,560,top+640],fill=(150,190,215)); d.rectangle([620,top+330,820,top+640],fill=(120,90,60))
+        sf=f(FB,64); sw=d.textlength(txt,font=sf); d.rounded_rectangle([cx-sw/2-30,top+20,cx+sw/2+30,top+110],20,fill=NAVY); d.text((cx-sw/2,top+26),txt,font=sf,fill=GOLD)
+        if kind=="closed":
+            d.line([(200,top+640),(880,top+120)],fill=(90,90,90),width=10)
+            d.rectangle([290,top+360,530,top+520],fill="white",outline=GRAY,width=4)
+            t2=f(FB,70); d.text((410-d.textlength("임대",font=t2)/2,top+395),"임대",font=t2,fill=RED)
+    elif kind=="paper":
+        d.polygon([(250,top),(830,top),(830,top+680),(250,top+680)],fill="white"); d.rectangle([250,top,830,top+680],outline=(200,200,200),width=4)
+        hf=f(FB,54); d.text((cx-d.textlength(txt,font=hf)/2,top+50),txt,font=hf,fill=NAVY)
+        for k in range(7): d.rectangle([310,top+170+k*60,770-(k%3)*80,top+190+k*60],fill=(220,220,225))
+        d.ellipse([600,top+500,770,top+660],outline=RED,width=10)
+    elif kind in("phone","bank"):
+        d.rounded_rectangle([330,top-20,750,top+700],50,fill=(30,30,36)); d.rounded_rectangle([355,top+40,725,top+640],24,fill=(245,245,250))
+        bf=f(FB,44); lines=txt.split("\n"); y=top+120
+        if kind=="bank":
+            d.rectangle([355,top+40,725,top+120],fill=NAVY); d.text((385,top+60),"은행 알림",font=f(FB,38),fill="white"); y=top+200
+            for ln in lines: d.text((cx-d.textlength(ln,font=bf)/2,y),ln,font=bf,fill=RED); y+=70
+        else:
+            for ln in lines:
+                w=d.textlength(ln,font=bf); d.rounded_rectangle([385,y-14,385+w+40,y+62],26,fill=(255,224,80)); d.text((405,y),ln,font=bf,fill=(30,30,36)); y+=110
+    elif kind=="book":
+        d.rounded_rectangle([280,top+60,800,top+640],24,fill=(242,196,60)); d.rectangle([280,top+60,330,top+640],fill=(200,150,30))
+        hf=f(FB,60); d.text((565-d.textlength(txt,font=hf)/2,top+300),txt,font=hf,fill=NAVY)
+    elif kind=="answer":
+        top=200
+        d.ellipse([cx-210,top,cx+210,top+420],fill=GOLD); d.polygon([(cx-210,top+210),(cx+210,top+210),(cx,top+120)],fill=GOLD)
+        d.rectangle([cx-200,top+210,cx+200,top+430],fill=NAVY if dark else IVORY); d.line([(cx,top+200),(cx,top+520)],fill=(90,70,40),width=14)
+        d.arc([cx-60,top+470,cx,top+560],0,180,fill=(90,70,40),width=14)
+def scene(s,i,n):
+    # 장면 카드: 위 라벨(때·곳) + 소품 그림 + 아래 큰 한 줄. 글자 카드 목록·표 없음
+    dark=s.get("dark",False); bg=(14,22,40) if dark else IVORY
+    im=Image.new("RGB",(W,H),bg); d=ImageDraw.Draw(im)
+    if s.get("label"):
+        lf=f(FB,46); lw=d.textlength(s["label"],font=lf)
+        d.rounded_rectangle([70,110,70+lw+60,186],38,fill=GOLD if dark else NAVY); d.text((100,118),s["label"],font=lf,fill=NAVY if dark else "white")
+    _prop(d,s.get("prop",""),s.get("ptxt",""),dark)
+    if s.get("big"):
+        bf=f(FB,s.get("size",70)); y=1120 if s.get("prop") else 520
+        if s.get("prop")=="answer": y=880
+        wrap_center(d,y,s["big"],bf,(GOLD if dark else NAVY),18)
+    if s.get("button"):
+        bt=s["button"]; btf=f(FB,44); bw=d.textlength(bt,font=btf)
+        d.rounded_rectangle([(W-bw)/2-40,1130,(W+bw)/2+40,1220],45,fill=GOLD); d.text(((W-bw)/2,1145),bt,font=btf,fill=NAVY)
+    return im
+R=dict(hook=hook,cover=cover,warn=warn,todo=todo,cta=cta,info=info,list=todo4,scene=scene)
 data=json.load(open(sys.argv[1])); out=sys.argv[2]; os.makedirs(out,exist_ok=True)
 n=len(data)
 for i,s in enumerate(data,1): R[s["type"]](s,i,n).convert("RGB").save(f"{out}/{i:02d}.jpg",quality=92)
