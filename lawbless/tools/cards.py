@@ -276,6 +276,18 @@ def _pic(c):
         t = c.get('small', '통화 중'); ft = f(FR, 44); tw = d.textlength(t, font=ft); d.text((540 - tw / 2, 480), t, font=ft, fill=(190, 205, 225))
         d.ellipse([440, 980, 640, 1180], fill=(220, 60, 60))
         for r in (60, 110, 160): d.arc([800 - r, 200 - r, 800 + r, 200 + r], 300, 30, fill=(120, 140, 170), width=10)
+    elif k == 'cafe':
+        d.rectangle([0, 0, SW, 700], fill=(236, 226, 208))
+        d.rounded_rectangle([140, 110, 940, 470], 24, fill=(52, 60, 58), outline=INK, width=6)
+        d.text((190, 140), 'MENU', font=f(FK, 64), fill=(240, 230, 200))
+        for j, (a, b) in enumerate([('아메리카노', '3,000'), ('라떼', '3,500'), ('에이드', '4,000')]):
+            d.text((190, 240 + j * 70, ), a, font=f(FB, 48), fill=(240, 240, 235)); tw = d.textlength(b, font=f(FB, 48)); d.text((890 - tw, 240 + j * 70), b, font=f(FB, 48), fill=(240, 240, 235))
+        d.rectangle([0, 820, SW, SH], fill=(150, 104, 70)); d.rectangle([0, 800, SW, 840], fill=(110, 76, 50))
+        for x, h in [(300, 230), (560, 260), (800, 200)]:
+            d.polygon([(x - 70, 800 - h), (x + 70, 800 - h), (x + 55, 800), (x - 55, 800)], fill=(255, 255, 255), outline=INK)
+            d.rectangle([x - 78, 800 - h - 30, x + 78, 800 - h], fill=(70, 50, 40)); d.rectangle([x - 62, 800 - h * .6, x + 62, 800 - h * .35], fill=(150, 104, 70))
+        t = c.get('big', ''); ft = f(FK, 76); tw = d.textlength(t, font=ft); d.text((540 - tw / 2, 1000), t, font=ft, fill=(255, 255, 255))
+        t = c.get('small', ''); ft = f(FB, 50); tw = d.textlength(t, font=ft); d.text((540 - tw / 2, 1110), t, font=ft, fill=(245, 230, 210))
     elif k == 'question':
         im = Image.new('RGB', (SW, SH), NAVY); d = ImageDraw.Draw(im); y = 380
         for l in c['q'].split('\n'):
