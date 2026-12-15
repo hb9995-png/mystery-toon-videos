@@ -52,6 +52,8 @@ def scene_line(sp, c):
         f = F(FB, 54); lines = lab.split('\n'); ym = (ya + yb) / 2 - 40 * len(lines)
         for q, ln in enumerate(lines):
             tw = d.textlength(ln, font=f); d.text((bx - 30 - tw, ym + q * 76), ln, font=f, fill=tuple(col))
+    for q, ln in enumerate(c.get('memo', [])):
+        d.text((620, IH / 2 - 60 * len(c['memo']) + q * 130), ln, font=fit(d, ln, FB, 96, 420), fill=RED if q == len(c['memo']) - 1 else INK)
     if c.get('badge'):
         chip(d, IW - 60 - d.textlength(c['badge'], font=F(FBo, 44)) - 44, 230, c['badge'], 44, RED)
     return im
@@ -65,7 +67,7 @@ def scene_news(sp, c):
         d.text((110, y), ln, font=fit(d, ln, FB, 84, 860), fill=INK); y += 112
     d.line((110, y + 20, 970, y + 20), fill=LINE, width=3); y += 60
     for ln in c['body']:
-        d.text((110, y), ln, font=fit(d, ln, FBo, 52, 860), fill=INK if not ln.startswith('·') else MUTED); y += 82
+        d.text((110, y), ln, font=fit(d, ln, FBo, c.get('bs', 52), 860), fill=INK if not ln.startswith('·') else MUTED); y += int(c.get('bs', 52) * 1.58)
     if c.get('src'): d.text((110, 1160), c['src'], font=F(FM, 28), fill=MUTED)
     if c.get('stamp'): im.alpha_composite(stamp(c['stamp'], 320), (IW - 400, 820))
     return im
@@ -74,10 +76,26 @@ def scene_night(sp, c):
     """첫 장면: 밤, 지도 위 두 핀 사이 갈등."""
     im = scene_two(sp, c)
     dark = Image.new('RGBA', im.size, (10, 14, 30, 120)); im.alpha_composite(dark)
-    d = ImageDraw.Draw(im); im.alpha_composite(stamp('?', 330), (IW // 2 - 165, 480))
+    d = ImageDraw.Draw(im); im.alpha_composite(stamp('?', 330), (IW // 2 - 165, c.get('qy', 480)))
     return im
 
-SCENES = dict(map=scene_map, two=scene_two, line=scene_line, news=scene_news, night=scene_night)
+def scene_cal(sp, c):
+    """금요일 달력: start~end 사이 금요일을 모두 적고 개수를 크게 보여 준다."""
+    import datetime as dt
+    im = Image.new('RGBA', (IW, IH), PAPER + (255,)); d = ImageDraw.Draw(im)
+    x = dt.date.fromisoformat(c.get('start', '2026-12-18')); e = dt.date.fromisoformat(c.get('end', '2027-04-30')); fr = []
+    while x <= e: fr.append(x); x += dt.timedelta(7)
+    text_c(d, IW / 2, 60, c.get('title', f'금요일 {len(fr)}번'), F(FB, 110), RED)
+    text_c(d, IW / 2, 205, f'{fr[0].month}월 {fr[0].day}일부터 {fr[-1].month}월 {fr[-1].day}일까지', F(FBo, 44), MUTED)
+    cw, ch = 236, 182
+    for i, f in enumerate(fr):
+        x0 = 50 + (i % 4) * (cw + 12); y0 = 300 + (i // 4) * (ch + 14)
+        d.rounded_rectangle((x0, y0, x0 + cw, y0 + ch), 24, fill=(255, 255, 255), outline=LINE, width=3)
+        text_c(d, x0 + cw / 2, y0 + 22, f'{f.month}/{f.day}', F(FB, 64), INK)
+        text_c(d, x0 + cw / 2, y0 + 112, '금', F(FBo, 40), RED)
+    return im
+
+SCENES = dict(cal=scene_cal, map=scene_map, two=scene_two, line=scene_line, news=scene_news, night=scene_night)
 
 def wrap(d, s, f, maxw):
     out = []; cur = ''
@@ -87,6 +105,17 @@ def wrap(d, s, f, maxw):
         else: out.append(cur); cur = w
     out.append(cur); return out
 
+def balance(d, s, f, maxw):
+    """2줄 자막의 두 줄 길이를 비슷하게 나눈다(끝 단어 하나만 남지 않게). 문장부호 뒤를 먼저 고른다."""
+    if d.textlength(s, font=f) <= maxw: return [s]
+    ws = s.split(' '); best = None
+    for i in range(1, len(ws)):
+        a, b = ' '.join(ws[:i]), ' '.join(ws[i:]); la, lb = d.textlength(a, font=f), d.textlength(b, font=f)
+        if max(la, lb) > maxw: continue
+        sc = abs(la - lb) - (350 if a[-1] in '.,?!' else 0)
+        if best is None or sc < best[0]: best = (sc, [a, b])
+    return best[1] if best else wrap(d, s, f, maxw)[:2]
+
 def frame_base(sp, c, k):
     fr = Image.new('RGBA', (W, H), PAPER + (255,)); d = ImageDraw.Draw(fr)
     if k == 0:   # 0초 훅 질문(페이드인 없음)
@@ -94,10 +123,9 @@ def frame_base(sp, c, k):
     else:
         chip(d, 40, 62, sp['tag'], 36)
     # 자막(그림 아래, 2줄 이하)
-    f = F(FB, 58); lines = wrap(d, c['sub'], f, 980)[:2]
+    f = F(FB, 58); lines = balance(d, c['sub'], f, 980)
     y = IY + IH + 60 + (0 if len(lines) == 2 else 44)
     for q, ln in enumerate(lines): text_c(d, W / 2, y + q * 86, ln, f, INK)
-    if c.get('who'): chip(d, 40, IY + IH - 20, c['who'], 40, RED)
     return fr
 
 def main():
@@ -142,6 +170,7 @@ def main():
             cw, ch = IW / z, IH / z; ox = (IW - cw) / 2 * (1 + dx * (u - .5)); oy = (IH - ch) / 2
             crop = sc.resize((IW, IH), Image.BILINEAR, box=(ox, oy, ox + cw, oy + ch))
             fr = base.copy(); fr.paste(crop, (0, IY))
+            if c.get('who'): chip(ImageDraw.Draw(fr), 40, IY + IH - 35, c['who'], 40, RED)
             pr.stdin.write(fr.tobytes())
     pr.stdin.close(); pr.wait()
     json.dump({'durs': durs, 'total': total, 'voice': bool(has_voice)}, open(f'{tmp}/info.json', 'w'))
