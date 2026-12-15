@@ -237,6 +237,7 @@ def _chipc(d, cx, y, s, size=48, fill=NAVY, col=(255, 255, 255)):
 def _pic(c):
     k = c['kind']; bg = {'night': (34, 40, 66)}.get(c.get('bg'), (244, 238, 224))
     im = Image.new('RGB', (SW, SH), bg); d = ImageDraw.Draw(im)
+    def ctext(cx, y, t, ft, col): d.text((cx - d.textlength(t, font=ft) / 2, y), t, font=ft, fill=col)
     if k == 'calendar':
         d.rounded_rectangle([210, 260, 870, 1060], 40, fill=(255, 255, 255), outline=INK, width=8)
         d.rounded_rectangle([210, 260, 870, 420], 40, fill=(210, 60, 60)); d.rectangle([210, 380, 870, 420], fill=(210, 60, 60))
@@ -288,6 +289,38 @@ def _pic(c):
             d.rectangle([x - 78, 800 - h - 30, x + 78, 800 - h], fill=(70, 50, 40)); d.rectangle([x - 62, 800 - h * .6, x + 62, 800 - h * .35], fill=(150, 104, 70))
         t = c.get('big', ''); ft = f(FK, 76); tw = d.textlength(t, font=ft); d.text((540 - tw / 2, 1000), t, font=ft, fill=(255, 255, 255))
         t = c.get('small', ''); ft = f(FB, 50); tw = d.textlength(t, font=ft); d.text((540 - tw / 2, 1110), t, font=ft, fill=(245, 230, 210))
+    elif k == 'bill':
+        d.rounded_rectangle([150, 150, 930, 1230], 20, fill=(255, 255, 255), outline=INK, width=7)
+        d.rectangle([150, 150, 930, 290], fill=(70, 110, 150)); ctext(540, 176, c.get('top', '관리비 고지서'), f(FK, 68), (255, 255, 255))
+        y = 340
+        for a, b, hot in c['rows']:
+            if hot: d.rounded_rectangle([172, y - 14, 908, y + 92], 18, fill=(255, 236, 150), outline=(210, 50, 50), width=8)
+            ft = f(FK if hot else FB, 54 if hot else 48); col = INK if hot else MUTE
+            d.text((200, y), a, font=ft, fill=col); d.text((880 - d.textlength(b, font=ft), y), b, font=ft, fill=col); y += 140
+    elif k == 'apartment':
+        im.paste((190, 216, 236), [0, 0, SW, SH]); d.rectangle([0, 1180, SW, SH], fill=(150, 170, 120))
+        d.rectangle([170, 230, 910, 1180], fill=(240, 232, 214), outline=INK, width=8); d.rectangle([170, 190, 910, 240], fill=(120, 96, 80), outline=INK, width=6)
+        for r in range(6):
+            for x in (215, 345, 690, 800): d.rectangle([x, 290 + r * 140, x + 70, 370 + r * 140], fill=(255, 232, 150) if (r * 3 + x) % 4 == 0 else (150, 186, 212), outline=INK, width=4)
+        d.rectangle([460, 270, 630, 1180], fill=(90, 100, 116), outline=INK, width=6)
+        for x in (505, 585): d.line([x, 276, x, 700], fill=(40, 46, 56), width=6)
+        d.rectangle([475, 700, 615, 930], fill=(214, 220, 228), outline=INK, width=6); d.line([545, 700, 545, 930], fill=INK, width=5)
+        d.polygon([(545, 600), (505, 660), (585, 660)], fill=GOLD)
+        _chipc(d, 540, 1220, c.get('big', ''), 50)
+    elif k == 'calc':
+        for q, (t, sz, col) in enumerate(c['lines']): ctext(540, 250 + q * 190, t, f(FK, sz), col if isinstance(col, str) else tuple(col))
+        d.rectangle([200, 830, 880, 842], fill=INK); ctext(540, 890, c['big'], f(FK, 180), (206, 44, 52))
+    elif k == 'truck':
+        im.paste((250, 214, 170), [0, 0, SW, 900]); d.rectangle([0, 900, SW, SH], fill=(96, 100, 108))
+        for x in range(40, SW, 260): d.rectangle([x, 1150, x + 140, 1172], fill=(240, 240, 235))
+        d.rounded_rectangle([90, 420, 700, 930], 16, fill=(250, 250, 246), outline=INK, width=8); ctext(395, 600, c.get('big', '이사'), f(FK, 130), NAVY)
+        d.polygon([(700, 560), (880, 560), (980, 740), (980, 930), (700, 930)], fill=(70, 130, 170), outline=INK); d.polygon([(740, 600), (860, 600), (930, 740), (740, 740)], fill=(214, 234, 246), outline=INK)
+        for x in (250, 830): d.ellipse([x - 85, 850, x + 85, 1020], fill=(34, 36, 42)); d.ellipse([x - 36, 899, x + 36, 971], fill=(190, 194, 200))
+    elif k == 'paper':
+        d.polygon([(230, 230), (830, 170), (900, 1090), (300, 1150)], fill=(255, 255, 255), outline=INK, width=8)
+        ctext(560, 290, c['big'], f(FK, 84), INK)
+        for j in range(5): d.line([330 + j * 7, 480 + j * 85, 820 + j * 7, 450 + j * 85], fill=(196, 200, 206), width=14)
+        d.ellipse([650, 870, 850, 1070], outline=(210, 50, 50), width=12); ctext(750, 925, '확인', f(FK, 68), (210, 50, 50))
     elif k == 'question':
         im = Image.new('RGB', (SW, SH), NAVY); d = ImageDraw.Draw(im); y = 380
         for l in c['q'].split('\n'):
