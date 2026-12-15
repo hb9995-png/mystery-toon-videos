@@ -174,6 +174,11 @@ def draw_laptop(d,x0,y0,x1,y1,kind,desk):
             _ctext(d,ix+75,iy+100,"새 문서",fs,"white")
         else:
             d.rounded_rectangle([ix+40,iy,ix+110,iy+85],8,outline="white",width=4); _ctext(d,ix+75,iy+10,"?",font(True,56),"white")
+    elif kind=="notice":
+        d.rectangle([sx0,sy0,sx1,sy0+70],fill=(70,130,220)); d.text((sx0+24,sy0+14),"학급 공지",font=f,fill="white")
+        d.text((sx0+30,sy0+100),"[수학] 시험 범위 변경",font=font(True,36),fill=RED)
+        d.text((sx0+30,sy0+160),"3단원 → 4단원까지",font=font(True,36),fill=INK)
+        d.text((sx0+30,sy1-60),"7일 전 · 읽지 않음",font=fs,fill=(120,120,130))
     elif kind=="update":
         _ctext(d,cx,sy0+60,"업데이트 중...\n끄지 마세요",f,"white")
         d.rounded_rectangle([sx0+50,sy1-80,sx1-50,sy1-50],15,fill=(40,80,160)); d.rounded_rectangle([sx0+50,sy1-80,sx0+50+(sx1-sx0-100)*.37,sy1-50],15,fill="white")
@@ -190,7 +195,7 @@ def draw_scene(sc,char,t):
             d.ellipse([110,120,190,200],fill=(255,240,170)); d.ellipse([135,110,205,185],fill=(22,28,60))
             for sx,sy in((300,140),(330,260),(150,300)): d.ellipse([sx-5,sy-5,sx+5,sy+5],fill="white")
         else: d.ellipse([280,120,370,210],fill=(255,210,80))
-    me=sc.get("me"); side=any(k in sc for k in("laptop","phone","usb","daram"))
+    me=sc.get("me"); side=any(k in sc for k in("laptop","phone","usb","daram","paper"))
     if me: draw_me(d,300 if side else PW//2,600,me)
     if bg!="tip": d.rectangle([0,desk,PW,PH],fill=(170,118,78)); d.rectangle([0,desk,PW,desk+24],fill=(196,140,96))
     if sc.get("laptop"): draw_laptop(d,520,640,1040,desk-40,sc["laptop"],desk)
@@ -202,11 +207,21 @@ def draw_scene(sc,char,t):
         d.rounded_rectangle([600,560,960,760],40,fill=(80,170,120)); d.rectangle([960,610,1050,710],fill=(200,200,210)); d.rectangle([985,635,1010,655],fill=(120,120,130)); d.rectangle([985,665,1010,685],fill=(120,120,130))
         _ctext(d,780,620,"USB",font(True,80),"white")
         for sx,sy in((620,500),(1000,520)): d.polygon([(sx,sy-30),(sx+9,sy-9),(sx+30,sy),(sx+9,sy+9),(sx,sy+30),(sx-9,sy+9),(sx-30,sy),(sx-9,sy-9)],fill=(255,230,120))
+    if sc.get("paper"):
+        d.polygon([(540,430),(1040,400),(1060,1000),(560,1030)],fill="white"); fp=font(True,44); fq=font(False,32)
+        d.text((600,450),"수학 · 2학기 기말",font=fp,fill=INK)
+        for k in range(4):
+            y=560+k*105; d.text((600,y),f"{k+11}.",font=fq,fill=INK); d.rounded_rectangle([660,y+8,1000-(60 if k%2 else 0),y+26],8,fill=(200,205,215))
+            if sc["paper"]=="new" and k in(1,2): d.rounded_rectangle([880,y-10,1030,y+40],14,fill=RED); d.text((893,y-6),"4단원",font=font(True,32),fill="white")
+        if sc["paper"]=="new":
+            for sx,sy in((930,300),(1010,300)): _ctext(d,sx,sy,"?",font(True,90),RED)
     if sc.get("phone"):
         d.rounded_rectangle([560,250,1020,1240],50,fill=(30,30,36)); d.rounded_rectangle([585,300,995,1190],30,fill=(186,206,224))
-        d.text((610,320),"3반 단톡방",font=font(True,38),fill=INK); y=440
+        d.text((610,320),sc.get("room","3반 단톡방"),font=font(True,38),fill=INK); y=440
         for m in sc["phone"]:
             if m.startswith("("): _ctext(d,790,y+10,m.strip("()"),font(False,32),(90,90,100)); y+=70; continue
+            if m.startswith("<"):
+                m=m[1:]; fm=font(True,38); w=d.textlength(m,font=fm); d.rounded_rectangle([610,y,610+w+40,y+70],30,fill="white"); d.text((630,y+12),m,font=fm,fill=INK); y+=95; continue
             fm=font(True,38); w=d.textlength(m,font=fm); d.rounded_rectangle([970-w-40,y,970,y+70],30,fill=(255,235,51)); d.text((970-w-20,y+12),m,font=fm,fill=INK); y+=95
     if sc.get("daram"):
         cs=520 if me else 620; c=char.resize((cs,int(cs*char.height/char.width)))

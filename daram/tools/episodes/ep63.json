@@ -1,0 +1,19 @@
+{
+ "ep": 63, "seed": 6363, "tag": "시험범위",
+ "hook": "시험 범위, 나만 틀렸어?",
+ "send_target": "시험 범위를 맨날 단톡방에 물어보는 같은 반 친구",
+ "cuts": [
+  {"sub": "시험지를 넘겼는데, 처음 보는 문제가 나왔다.", "tone": "scared", "scene": {"bg": "day", "me": "shock", "paper": "new"}},
+  {"sub": "2주 전 수학 시간, 나는 졸고 있었다.", "tone": "narr", "scene": {"bg": "day", "me": "sleepy"}},
+  {"sub": "하필 선생님이 시험 범위를 말씀하실 때였다.", "tone": "plain", "scene": {"bg": "day", "me": "sleepy", "cal": "D-14"}},
+  {"sub": "그래서 단톡방에 물었다. 수학 범위 어디까지야?", "tone": "plain", "scene": {"bg": "night", "me": "worry", "phone": ["수학 범위 어디까지야?", "<3단원까지래!", "고마워 ㅎㅎ"]}},
+  {"sub": "3단원까지래. 그 한마디면 충분했다.", "tone": "relief", "scene": {"bg": "night", "me": "relief", "cal": "D-10"}},
+  {"sub": "그날부터 3단원까지만, 진짜 열심히 팠다.", "tone": "bright", "scene": {"bg": "night", "me": "happy", "cal": "D-7"}},
+  {"sub": "시험 전날 밤, 문제집도 다 풀었다. 자신 있었다.", "tone": "narr", "scene": {"bg": "night", "me": "smug", "clock": "23:00"}},
+  {"sub": "그런데 시험지엔 4단원 문제가 섞여 있었다.", "tone": "scared", "scene": {"bg": "day", "me": "shock", "paper": "new"}},
+  {"sub": "범위 바뀐 공지가, 일주일 전에 올라와 있었다.", "tone": "tense", "scene": {"bg": "night", "me": "worry", "laptop": "notice"}},
+  {"sub": "알려 준 친구도 그랬다. 헐, 나도 몰랐어.", "tone": "plain", "scene": {"bg": "night", "me": "cry", "phone": ["범위 바뀐 거 알았어?", "<헐 나도 몰랐어 ㅠㅠ", "(읽음 1)"]}},
+  {"sub": "그때 다람이가 그랬다. 너 같은 애 진짜 많다고.", "tone": "soft", "scene": {"bg": "night", "me": "worry", "daram": true, "say": "너 같은 애\n진짜 많아!"}},
+  {"sub": "정답은, 범위는 선생님 공지로 직접 확인하고 캡처!", "tone": "bright", "scene": {"bg": "tip", "daram": true, "say": "범위는 단톡 말고\n선생님 공지로 확인!\n바뀌었는지 전날 또 확인!"}}
+ ]
+}
