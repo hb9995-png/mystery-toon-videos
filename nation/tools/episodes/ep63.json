@@ -1,0 +1,97 @@
+[
+ {
+  "type": "hook",
+  "title": "혼자 가게 하면\n출산급여 없나?",
+  "size": 104
+ },
+ {
+  "type": "scene",
+  "label": "삼 년 전",
+  "prop": "shop",
+  "ptxt": "작은 꽃집",
+  "big": "직원 없이\n혼자 하는 꽃집"
+ },
+ {
+  "type": "scene",
+  "label": "올봄",
+  "prop": "phone",
+  "ptxt": "축하해!\n몇 주야?",
+  "big": "아기가 생겼어요"
+ },
+ {
+  "type": "scene",
+  "label": "친구 회사",
+  "prop": "paper",
+  "ptxt": "출산휴가 급여",
+  "big": "친구는 회사에서\n급여가 나온대요"
+ },
+ {
+  "type": "scene",
+  "label": "",
+  "prop": "",
+  "big": "\"사장은\n고용보험 없잖아\"",
+  "size": 92,
+  "dark": true
+ },
+ {
+  "type": "scene",
+  "label": "출산 한 달 전",
+  "prop": "closed",
+  "ptxt": "작은 꽃집",
+  "big": "가게 문을\n닫았어요"
+ },
+ {
+  "type": "scene",
+  "label": "매달 25일",
+  "prop": "bank",
+  "ptxt": "임대료\n출금 완료",
+  "big": "수입은 0원,\n월세는 그대로",
+  "dark": true
+ },
+ {
+  "type": "scene",
+  "label": "",
+  "prop": "",
+  "big": "사장은 원래\n혼자 버티는 거라고",
+  "size": 84
+ },
+ {
+  "type": "scene",
+  "label": "아기 백일 무렵",
+  "prop": "phone",
+  "ptxt": "너 그거\n신청했어?",
+  "big": "옆 미용실 언니의\n한마디"
+ },
+ {
+  "type": "scene",
+  "label": "",
+  "prop": "",
+  "big": "\"출산하고 1년 지나면\n그냥 사라져\"",
+  "size": 80,
+  "dark": true
+ },
+ {
+  "type": "scene",
+  "label": "그날 밤",
+  "prop": "paper",
+  "ptxt": "고용24",
+  "big": "떨리는 손으로\n찾아봤어요"
+ },
+ {
+  "type": "scene",
+  "label": "",
+  "prop": "",
+  "big": "고용보험 없는\n사장도 받는 돈",
+  "size": 88,
+  "dark": true
+ },
+ {
+  "type": "scene",
+  "label": "",
+  "prop": "",
+  "big": "고용보험 미적용자\n출산급여 150만 원\n서울은 90만 원 더",
+  "size": 84,
+  "dark": true,
+  "button": "프로필 링크 → 무료 확인"
+ }
+]
