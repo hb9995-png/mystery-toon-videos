@@ -1,0 +1,20 @@
+{
+ "ep": 64, "seed": 6464, "tag": "빌려준돈",
+ "hook": "빌려준 돈, 말하면 쪼잔해?",
+ "send_target": "돈 빌려 가고 까맣게 잊은 같은 반 친구",
+ "cuts": [
+  {"sub": "매점에서 친구가 물었다.\n너 돈 없어?", "tone": "scared", "scene": {"anim": true, "bg": "snack", "me": "shock", "friend": "happy", "fsay": "너 돈 없어?", "item": "bread"}},
+  {"sub": "없지. 내 5천 원이\n지금 너한테 있으니까.", "tts": "없지. 내 오천 원이, 지금 너한테 있으니까.", "tone": "tense", "scene": {"anim": true, "bg": "snack", "me": "worry", "friend": "smug", "think": "그거 내 돈인데…", "ty": 200, "item": "bread"}},
+  {"sub": "2주 전이었다. 지갑을 놓고 왔다며\n빌려 달라고 했다.", "tts": "이 주 전이었다. 지갑을 놓고 왔다며, 빌려 달라고 했다.", "tone": "narr", "scene": {"anim": true, "bg": "class", "me": "happy", "friend": "worry", "fsay": "5천 원만 빌려줘!"}},
+  {"sub": "내일 바로 줄게.\n그 말에 선뜻 빌려줬다.", "tone": "bright", "scene": {"anim": true, "bg": "class", "me": "happy", "friend": "happy", "fsay": "내일 바로 줄게!", "item": "money", "at": "mid"}},
+  {"sub": "내일이 지나고, 일주일이 지났다.\n아무 말이 없었다.", "tone": "narr", "scene": {"anim": true, "bg": "night", "me": "worry", "phone": ["(화요일)", "<고마워 내일 줄게!", "ㅇㅇ 천천히 줘", "(그 뒤로 조용…)"], "room": "짝꿍"}},
+  {"sub": "달라고 하자니, 고작 5천 원에\n쪼잔해 보일까 봐.", "tts": "달라고 하자니, 고작 오천 원에, 쪼잔해 보일까 봐.", "tone": "soft", "scene": {"anim": true, "bg": "night", "me": "worry", "think": "나 쪼잔한가?"}},
+  {"sub": "톡을 썼다가 지웠다.\n세 번이나.", "tone": "plain", "scene": {"anim": true, "bg": "night", "me": "worry", "phone": ["(화요일)", "<고마워 내일 줄게!", "ㅇㅇ 천천히 줘"], "room": "짝꿍", "typing": "저기… 그 돈 말인데"}},
+  {"sub": "그런데 그 친구는\n새 필통을 샀다고 자랑했다.", "tone": "tense", "scene": {"anim": true, "bg": "class", "me": "shock", "friend": "smug", "fsay": "이거 새로 샀다~", "item": "case"}},
+  {"sub": "결국 눈 딱 감고 말했다.\n저번에 빌려 간 돈 말이야.", "tone": "plain", "scene": {"anim": true, "bg": "class", "me": "worry", "friend": "shock", "msay": "저번에 그 돈…"}},
+  {"sub": "그랬더니 친구가 그랬다.\n나도 할 말 있었는데.", "tone": "tense", "scene": {"anim": true, "bg": "class", "me": "shock", "friend": "worry", "fsay": "나도 할 말\n있었는데…", "ty": 190}},
+  {"sub": "너도 지난달에 나한테\n3천 원 빌렸잖아.", "tts": "너도 지난달에, 나한테 삼천 원 빌렸잖아.", "tone": "cold", "scene": {"anim": true, "bg": "night", "me": "shock", "phone": ["(지난달)", "나 3천 원만 ㅠㅠ", "<ㅇㅋ 보냈어", "내일 꼭 줄게!!", "(…안 줬다)"], "room": "짝꿍"}},
+  {"sub": "나도 똑같이,\n까맣게 잊고 있었던 거다.", "tone": "narr", "scene": {"anim": true, "bg": "class", "me": "cry", "friend": "happy", "fsay": "우리 똑같네 ㅋㅋ"}},
+  {"sub": "빌린 날 바로 톡에 남겨 둬.\n금액이랑, 갚을 날까지!", "tone": "bright", "scene": {"bg": "tip", "daram": true, "say": "빌린 날 바로 톡에!\n\"5천 원, 금요일까지\"\n그럼 서로 안 까먹어"}}
+ ]
+}

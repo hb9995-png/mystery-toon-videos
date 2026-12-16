@@ -102,7 +102,9 @@ def music(path,dur,seed):
 # ---------- 내레이션 이야기형 (2026-12-14~18 노출 실험) ----------
 # episode.json 에 "cuts" 가 있으면 이야기형: python3 reel.py ep.json out.mp4 seed <wav폴더>
 # cuts[i] = {"sub": 내레이션(자막), "tone":.., "scene": {"bg":night|day|tip, "me":표정, "laptop":화면, "clock":"23:00",
-#            "cal":"D-7", "usb":true, "phone":[말풍선..], "daram":true, "say":"다람이 말"}}
+#            "cal":"D-7", "usb":true, "phone":[말풍선..], "daram":true, "say":"다람이 말",
+#            bg 에 snack(매점)|class(교실) 추가, "friend":표정, "fsay"/"msay"/"think":말풍선, "item":bread|money|case, "at":me|mid|friend, "typing":"입력 중 글", "anim":true}}
+# 컷의 "tts" = 자막과 다르게 읽을 글(숫자 등), "sub" 의 \\n = 자막 줄 나눔
 PX,PY,PW,PH=0,230,1080,1350
 RED=(214,48,49); INK=(40,36,48)
 def wrap(d,s,f,maxw):
@@ -116,13 +118,18 @@ def wrap(d,s,f,maxw):
 def _ctext(d,cx,y,s,f,col):
     for ln in s.split("\n"):
         d.text((cx-d.textlength(ln,font=f)/2,y),ln,font=f,fill=col); y+=f.size+12
-def draw_me(d,cx,cy,expr):
+def draw_me(d,cx,cy,expr,friend=False):
     skin=(255,224,196); hair=(58,40,32); hood=(96,128,196)
+    if friend: skin=(250,214,182); hair=(112,70,40); hood=(86,160,120)
     d.rounded_rectangle([cx-210,cy+120,cx+210,cy+520],120,fill=hood)            # 몸(후드티)
     d.polygon([(cx-70,cy+130),(cx+70,cy+130),(cx,cy+230)],fill=(240,240,245))   # 셔츠 깃
     d.ellipse([cx-160,cy-170,cx+160,cy+150],fill=skin)                          # 얼굴
-    d.chord([cx-175,cy-195,cx+175,cy+120],180,360,fill=hair)                    # 머리
-    d.pieslice([cx-180,cy-160,cx-60,cy+120],90,270,fill=hair); d.pieslice([cx+60,cy-160,cx+180,cy+120],270,90,fill=hair)
+    d.chord([cx-175,cy-195,cx+175,cy+(120 if not friend else 50)],180,360,fill=hair)                    # 머리
+    if not friend: d.pieslice([cx-180,cy-160,cx-60,cy+120],90,270,fill=hair); d.pieslice([cx+60,cy-160,cx+180,cy+120],270,90,fill=hair)
+    else:   # 친구: 짧은 머리 + 앞머리 삐침
+        d.ellipse([cx-182,cy-40,cx-140,cy+30],fill=skin); d.ellipse([cx+140,cy-40,cx+182,cy+30],fill=skin)
+        d.polygon([(cx-30,cy-185),(cx+20,cy-240),(cx+45,cy-185)],fill=hair)
+        for k in range(4): d.polygon([(cx-150+k*75,cy-75),(cx-75+k*75,cy-75),(cx-120+k*75,cy-48)],fill=hair)
     d.ellipse([cx-120,cy+30,cx-70,cy+60],fill=(255,180,170)); d.ellipse([cx+70,cy+30,cx+120,cy+60],fill=(255,180,170))
     ex=[cx-60,cx+60]; ey=cy-10; K=(30,30,40)
     if expr in("shock",):
@@ -143,7 +150,7 @@ def draw_me(d,cx,cy,expr):
         d.ellipse([cx-15,cy+70,cx+15,cy+95],fill=(120,40,50)); d.text((cx+170,cy-230),"Zzz",font=font(True,80),fill=(220,230,255))
     elif expr in("worry","cry"):
         for x in ex: d.ellipse([x-14,ey-14,x+14,ey+14],fill=K)
-        d.line([ex[0]-35,ey-60,ex[0]+25,ey-40],fill=K,width=7); d.line([ex[1]+35,ey-60,ex[1]-25,ey-40],fill=K,width=7)
+        d.line([ex[0]-35,ey-30,ex[0]+25,ey-48],fill=K,width=7); d.line([ex[1]+35,ey-30,ex[1]-25,ey-48],fill=K,width=7)   # 걱정 눈썹(안쪽이 위)
         pts=[(cx-50+k*10,cy+90+(8 if k%2 else -8)) for k in range(11)]; d.line(pts,fill=K,width=6)
         if expr=="cry":
             for x in ex: d.rounded_rectangle([x-12,ey+10,x+12,ey+170],12,fill=(120,190,255))
@@ -182,11 +189,41 @@ def draw_laptop(d,x0,y0,x1,y1,kind,desk):
     elif kind=="update":
         _ctext(d,cx,sy0+60,"업데이트 중...\n끄지 마세요",f,"white")
         d.rounded_rectangle([sx0+50,sy1-80,sx1-50,sy1-50],15,fill=(40,80,160)); d.rounded_rectangle([sx0+50,sy1-80,sx0+50+(sx1-sx0-100)*.37,sy1-50],15,fill="white")
+def _bubble(d,cx,y,s,tail,think=False,size=52):
+    f=font(True,size); ls=s.split("\n"); bw=max(d.textlength(l,font=f) for l in ls)+70; bh=len(ls)*(size+12)+46
+    bx=min(max(cx-bw/2,24),PW-24-bw)
+    if think:
+        for q,rr in((.35,20),(.75,12)): x=cx+(tail-cx)*q; yy=y+bh+10+60*q; d.ellipse([x-rr,yy-rr,x+rr,yy+rr],fill="white",outline=INK,width=4)
+    d.rounded_rectangle([bx,y,bx+bw,y+bh],60 if think else 36,fill="white",outline=INK,width=5)
+    if not think: d.polygon([(tail-26,y+bh-5),(tail+26,y+bh-5),(tail+6,y+bh+50)],fill="white"); d.line([tail-26,y+bh-3,tail+6,y+bh+50,tail+26,y+bh-3],fill=INK,width=5)
+    _ctext(d,bx+bw/2,y+18,s,f,INK)
+def draw_bg(d,bg,desk):
+    if bg=="snack":     # 매점
+        d.rectangle([0,0,PW,PH],fill=(255,226,170)); d.rectangle([0,0,PW,120],fill=(226,88,62))
+        for k in range(0,12): 
+            if k%2: d.rectangle([k*90,120,k*90+90,170],fill="white")
+            else: d.rectangle([k*90,120,k*90+90,170],fill=(226,88,62))
+        _ctext(d,PW/2,18,"매 점",font(True,74),"white")
+        cols=[(255,190,80),(120,190,230),(240,130,140),(150,200,120),(200,160,220)]
+        for row in range(3):
+            y=400+row*210; d.rectangle([0,y,PW,y+18],fill=(176,124,84))
+            for k in range(11): h=80+(k*37+row*53)%60; d.rounded_rectangle([18+k*98,y-h,86+k*98,y],10,fill=cols[(k*3+row)%5]); d.rectangle([28+k*98,y-h+24,76+k*98,y-h+40],fill="white")
+    elif bg=="class":   # 교실
+        d.rectangle([0,0,PW,PH],fill=(250,240,214)); d.rounded_rectangle([90,70,PW-90,420],14,fill=(52,98,80),outline=(160,112,72),width=18)
+        d.rectangle([160,395,260,408],fill="white"); d.rectangle([290,395,350,408],fill=(255,220,120))
+    else: return False
+    return True
+def draw_item(d,k,x,y):
+    if k=="bread": d.rounded_rectangle([x-95,y-60,x+95,y+60],50,fill=(224,158,84),outline=(150,92,44),width=6); [d.line([x-40+q*40,y-34,x-60+q*40,y+10],fill=(150,92,44),width=7) for q in range(3)]
+    elif k=="money": d.rounded_rectangle([x-120,y-58,x+120,y+58],12,fill=(255,206,120),outline=(176,112,40),width=6); _ctext(d,x,y-36,"5천 원",font(True,56),(120,70,20))
+    elif k=="case":
+        d.rounded_rectangle([x-150,y-65,x+150,y+65],36,fill=(255,130,160),outline=(170,50,90),width=6); d.line([x-120,y-20,x+120,y-20],fill="white",width=8); _ctext(d,x+6,y-6,"NEW",font(True,50),"white")
+        for sx,sy in((x-175,y-95),(x+180,y-80)): d.polygon([(sx,sy-30),(sx+9,sy-9),(sx+30,sy),(sx+9,sy+9),(sx,sy+30),(sx-9,sy+9),(sx-30,sy),(sx-9,sy-9)],fill=(255,190,40))
 def draw_scene(sc,char,t):
     img=Image.new("RGB",(PW,PH)); d=ImageDraw.Draw(img); bg=sc.get("bg","day"); desk=1020
     if bg=="tip":
         for y in range(PH): d.line([0,y,PW,y],fill=(255,int(236-30*y/PH),int(200-60*y/PH)))
-    else:
+    elif not draw_bg(d,bg,desk):
         wall=(48,58,104) if bg=="night" else (255,236,200)
         d.rectangle([0,0,PW,PH],fill=wall)
         d.rounded_rectangle([70,80,400,380],20,fill=(22,28,60) if bg=="night" else (150,205,255),outline=(240,240,240),width=14)
@@ -196,8 +233,14 @@ def draw_scene(sc,char,t):
             for sx,sy in((300,140),(330,260),(150,300)): d.ellipse([sx-5,sy-5,sx+5,sy+5],fill="white")
         else: d.ellipse([280,120,370,210],fill=(255,210,80))
     me=sc.get("me"); side=any(k in sc for k in("laptop","phone","usb","daram","paper"))
-    if me: draw_me(d,300 if side else PW//2,600,me)
+    fr=sc.get("friend"); bob=int(7*math.sin(2*math.pi*t*.7)) if sc.get("anim") else 0
+    if fr: draw_me(d,800,640-bob,fr,True); side=True
+    if me: draw_me(d,(260 if fr else 300) if side else PW//2,(640 if fr else 600)+bob,me)
     if bg!="tip": d.rectangle([0,desk,PW,PH],fill=(170,118,78)); d.rectangle([0,desk,PW,desk+24],fill=(196,140,96))
+    if sc.get("item"): draw_item(d,sc["item"],{"me":330,"mid":530,"friend":800}[sc.get("at","friend")],985 if sc.get("at")!="mid" else 960+bob)
+    if sc.get("think"): _bubble(d,*((330,sc.get("ty",110)) if side else (PW/2+170,90)),sc["think"],(300 if side else PW/2+60),True)
+    if sc.get("fsay"): _bubble(d,790,sc.get("ty",215),sc["fsay"],800)
+    if sc.get("msay"): _bubble(d,290,sc.get("ty",215),sc["msay"],280)
     if sc.get("laptop"): draw_laptop(d,520,640,1040,desk-40,sc["laptop"],desk)
     if sc.get("clock"):
         d.rounded_rectangle([700,90,1010,230],24,fill=(30,30,36)); _ctext(d,855,100,sc["clock"],font(True,96),(255,80,80))
@@ -223,6 +266,9 @@ def draw_scene(sc,char,t):
             if m.startswith("<"):
                 m=m[1:]; fm=font(True,38); w=d.textlength(m,font=fm); d.rounded_rectangle([610,y,610+w+40,y+70],30,fill="white"); d.text((630,y+12),m,font=fm,fill=INK); y+=95; continue
             fm=font(True,38); w=d.textlength(m,font=fm); d.rounded_rectangle([970-w-40,y,970,y+70],30,fill=(255,235,51)); d.text((970-w-20,y+12),m,font=fm,fill=INK); y+=95
+    if sc.get("typing"):        # 입력창에 썼다 지웠다
+        s0=sc["typing"]; pr=(t%2.0)/2.0; n=int(len(s0)*(min(1,pr/.5) if pr<.6 else max(0,(1-pr)/.4))); n=len(s0) if t<.02 else n
+        d.rounded_rectangle([605,1090,975,1170],30,fill="white"); fm=font(False,32); d.text((625,1110),s0[:n]+("|" if int(t*4)%2 else ""),font=fm,fill=INK)
     if sc.get("daram"):
         cs=520 if me else 620; c=char.resize((cs,int(cs*char.height/char.width)))
         c=c.rotate(4*math.sin(2*math.pi*t*0.8),resample=Image.BICUBIC,expand=True)
@@ -250,16 +296,16 @@ def story(ep,vdir,out,seed):
         N=int(round(durs[i]*FPS)); z0,z1=(1.0,1.08) if i%2==0 else (1.08,1.0); dx=(-1)**i*30
         for k in range(N):
             t=k/FPS; u=k/max(1,N-1); z=z0+(z1-z0)*u
-            panel=draw_scene(c["scene"],char,t) if (c["scene"].get("daram") or k==0) else panel0
+            panel=draw_scene(c["scene"],char,t) if (c["scene"].get("daram") or c["scene"].get("anim") or k==0) else panel0
             if k==0: panel0=panel
-            cw,ch=PW/z,PH/z; ox=(PW-cw)/2+dx*(u-.5); oy=(PH-ch)/2
+            cw,ch=PW/z,PH/z; ox=min(max((PW-cw)/2+dx*(u-.5),0),PW-cw); oy=(PH-ch)/2
             view=panel.crop((int(ox),int(oy),int(ox+cw),int(oy+ch))).resize((PW,PH),Image.BILINEAR)
             img=Image.new("RGB",(W,H),CREAM); img.paste(view,(PX,PY)); d=ImageDraw.Draw(img)
             if i==0:
                 hf=fit(d,ep["hook"],True,120,W-80); d.text(((W-d.textlength(ep["hook"],font=hf))/2,(PY-hf.size)/2-14),ep["hook"],font=hf,fill=RED)
             else:
                 tf=font(False,40); tg="#"+ep.get("tag",""); d.text((W-50-d.textlength(tg,font=tf),90),tg,font=tf,fill=(150,120,90))
-            sf=font(True,58); lines=wrap(d,c["sub"],sf,990)[:2]; y=PY+PH+50+(0 if len(lines)==2 else 45)
+            sf=font(True,58); lines=c["sub"].split("\n") if "\n" in c["sub"] else wrap(d,c["sub"],sf,990)[:2]; y=PY+PH+50+(0 if len(lines)==2 else 45)
             for ln in lines: d.text(((W-d.textlength(ln,font=sf))/2,y),ln,font=sf,fill=INK); y+=86
             img.save(f"{fr}/{n:05d}.png"); n+=1
     total=n/FPS; v=np.zeros(int(SR*(total+.2))); t=0
