@@ -321,6 +321,37 @@ def _pic(c):
         ctext(560, 290, c['big'], f(FK, 84), INK)
         for j in range(5): d.line([330 + j * 7, 480 + j * 85, 820 + j * 7, 450 + j * 85], fill=(196, 200, 206), width=14)
         d.ellipse([650, 870, 850, 1070], outline=(210, 50, 50), width=12); ctext(750, 925, '확인', f(FK, 68), (210, 50, 50))
+    elif k == 'doorsale':
+        im.paste((238, 226, 206), [0, 0, SW, SH]); d.rectangle([0, 1130, SW, SH], fill=(176, 136, 98)); d.line([0, 1130, SW, 1130], fill=INK, width=6)
+        d.rectangle([470, 190, 990, 1130], fill=(112, 78, 56), outline=INK, width=8); d.rectangle([510, 230, 950, 1130], fill=(150, 186, 212), outline=INK, width=6)
+        d.rectangle([610, 640, 850, 1130], fill=(40, 52, 84), outline=INK, width=6); d.polygon([(690, 640), (770, 640), (730, 760)], fill=(255, 255, 255)); d.polygon([(718, 660), (742, 660), (748, 780), (730, 810), (712, 780)], fill=(200, 50, 50))
+        d.ellipse([640, 420, 820, 630], fill=(246, 214, 186), outline=INK, width=6); d.chord([632, 400, 828, 590], 180, 360, fill=(36, 34, 40))
+        for x in (694, 766): d.arc([x - 18, 515, x + 18, 545], 190, 350, fill=INK, width=6)
+        d.chord([690, 555, 770, 612], 0, 180, fill=(190, 60, 60), outline=INK, width=4)
+        d.rounded_rectangle([810, 850, 1010, 1120], 18, fill=(205, 165, 112), outline=INK, width=6); ctext(910, 940, c.get('box', '매트'), f(FK, 62), INK)
+        d.pieslice([70, 800, 390, 1460], 180, 360, fill=(206, 120, 120), outline=INK, width=6); d.ellipse([140, 580, 330, 800], fill=(246, 214, 186), outline=INK, width=6)
+        d.ellipse([112, 530, 350, 730], fill=(170, 168, 172), outline=INK, width=6); d.ellipse([180, 480, 290, 570], fill=(170, 168, 172), outline=INK, width=6)
+        d.rounded_rectangle([40, 130, 450, 400], 40, fill=(255, 255, 255), outline=INK, width=6); d.polygon([(440, 300), (600, 440), (440, 360)], fill=(255, 255, 255)); d.line([(448, 300), (600, 440), (446, 362)], fill=INK, width=6)
+        for q, l in enumerate(c.get('say_b', '').split('\n')): ctext(245, 185 + q * 80, l, f(FB, 56), INK)
+    elif k == 'receipt':
+        im.paste((214, 226, 222), [0, 0, SW, SH])
+        pts = [(220, 130), (860, 130), (860, 1180)] + [(860 - j * 40, 1180 + (40 if j % 2 else 0)) for j in range(1, 16)] + [(220, 1180)]
+        d.polygon(pts, fill=(255, 255, 255), outline=INK); d.line(pts + [pts[0]], fill=INK, width=6)
+        ctext(540, 180, '카드 매출전표', f(FK, 64), INK); d.line([260, 300, 820, 300], fill=MUTE, width=4)
+        y = 350
+        for a, b in c['rows']:
+            ft = f(FB, 50); d.text((265, y), a, font=ft, fill=MUTE); d.text((815 - d.textlength(b, font=ft), y), b, font=ft, fill=INK); y += 100
+        d.line([260, y + 10, 820, y + 10], fill=MUTE, width=4); ctext(540, y + 50, '합계', f(FB, 50), MUTE); ctext(540, y + 120, c['big'], f(FK, 108), (206, 44, 52))
+        ctext(540, y + 300, c.get('small', ''), f(FB, 50), INK)
+    elif k == 'openbox':
+        im.paste((240, 230, 212), [0, 0, SW, SH]); d.rectangle([0, 900, SW, SH], fill=(200, 168, 128)); d.line([0, 900, SW, 900], fill=INK, width=6)
+        for x in range(0, SW, 270): d.line([x, 900, x - 120, SH], fill=(176, 144, 106), width=5)
+        d.rounded_rectangle([330, 420, 450, 900], 50, fill=(120, 150, 140), outline=INK, width=6); d.rounded_rectangle([450, 360, 590, 900], 56, fill=(134, 166, 154), outline=INK, width=6); d.arc([478, 384, 562, 468], 0, 320, fill=INK, width=6)
+        d.polygon([(590, 520), (760, 440), (800, 700), (590, 860)], fill=(226, 238, 246), outline=INK)
+        d.polygon([(200, 700), (330, 560), (400, 700)], fill=(222, 184, 130), outline=INK); d.polygon([(880, 700), (1010, 600), (880, 820)], fill=(222, 184, 130), outline=INK)
+        d.rectangle([200, 700, 880, 1170], fill=(205, 165, 112), outline=INK, width=8); d.polygon([(200, 700), (70, 800), (200, 860)], fill=(222, 184, 130), outline=INK)
+        ctext(540, 800, c.get('big', ''), f(FK, 100), INK); d.rounded_rectangle([300, 970, 780, 1100], 14, fill=(206, 44, 52)); ctext(540, 990, c.get('sticker', ''), f(FK, 62), (255, 255, 255))
+        _chipc(d, 540, 130, c.get('small', ''), 54)
     elif k == 'question':
         im = Image.new('RGB', (SW, SH), NAVY); d = ImageDraw.Draw(im); y = 380
         for l in c['q'].split('\n'):
