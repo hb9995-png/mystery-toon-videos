@@ -141,7 +141,11 @@ def scene(s,i,n):
         bt=s["button"]; btf=f(FB,44); bw=d.textlength(bt,font=btf)
         d.rounded_rectangle([(W-bw)/2-40,1130,(W+bw)/2+40,1220],45,fill=GOLD); d.text(((W-bw)/2,1145),bt,font=btf,fill=NAVY)
     return im
-R=dict(hook=hook,cover=cover,warn=warn,todo=todo,cta=cta,info=info,list=todo4,scene=scene)
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from toon import toon as _toon
+# 12/16: 인물 그림 장면(1080x1920). 그림은 toon.py, 영상 합성은 story_reel.py
+toon=lambda s,i,n: _toon(s).resize((1080,1920),Image.LANCZOS)
+R=dict(toon=toon,hook=hook,cover=cover,warn=warn,todo=todo,cta=cta,info=info,list=todo4,scene=scene)
 data=json.load(open(sys.argv[1])); out=sys.argv[2]; os.makedirs(out,exist_ok=True)
 n=len(data)
 for i,s in enumerate(data,1): R[s["type"]](s,i,n).convert("RGB").save(f"{out}/{i:02d}.jpg",quality=92)
