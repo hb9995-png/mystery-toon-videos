@@ -271,7 +271,7 @@ def s_b_cal(s):
             x=165+c*190; y=520+r*236; k=r*4+c; on=k<11
             p.rect(x,y,x+176,y+222,fill=(250,247,240) if on else GOLD,r=16,line=(206,200,190) if on else LINE,w=5); p.text(x+88,y+14,f"{k+1}달",50,(150,150,160) if on else NAVY)
             if on: p.line([(x+48,y+104),(x+128,y+190)],(170,178,196),11); p.line([(x+128,y+104),(x+48,y+190)],(170,178,196),11)
-            else: p.text(x+88,y+86,"3주\n남음",54,RED,1.15)
+            else: p.text(x+88,y+74,"3주\n남음",48,RED,1.15)
     return p
 def s_b_hope(s):
     p=P((16,24,46)); p.oval(90,400,990,1300,fill=(28,44,80)); p.oval(200,510,880,1190,fill=(44,68,112)); baker(p,540,880,165,"shock",h=1400,w=215)
