@@ -103,7 +103,7 @@ def music(path,dur,seed):
 # episode.json 에 "cuts" 가 있으면 이야기형: python3 reel.py ep.json out.mp4 seed <wav폴더>
 # cuts[i] = {"sub": 내레이션(자막), "tone":.., "scene": {"bg":night|day|tip, "me":표정, "laptop":화면, "clock":"23:00",
 #            "cal":"D-7", "usb":true, "phone":[말풍선..], "daram":true, "say":"다람이 말",
-#            bg 에 snack(매점)|class(교실) 추가, "friend":표정, "fsay"/"msay"/"think":말풍선, "item":bread|money|case, "at":me|mid|friend, "typing":"입력 중 글", "anim":true}}
+#            bg 에 snack(매점)|class(교실)|lunch(급식실), item 에 cake|tray, rooms(채팅방 목록)+pick 추가, "friend":표정, "fsay"/"msay"/"think":말풍선, "item":bread|money|case, "at":me|mid|friend, "typing":"입력 중 글", "anim":true}}
 # 컷의 "tts" = 자막과 다르게 읽을 글(숫자 등), "sub" 의 \\n = 자막 줄 나눔
 PX,PY,PW,PH=0,230,1080,1350
 RED=(214,48,49); INK=(40,36,48)
@@ -147,7 +147,7 @@ def draw_me(d,cx,cy,expr,friend=False):
         for sx,sy in((cx+200,cy-140),(cx+240,cy-60)): d.polygon([(sx,sy-26),(sx+8,sy-8),(sx+26,sy),(sx+8,sy+8),(sx,sy+26),(sx-8,sy+8),(sx-26,sy),(sx-8,sy-8)],fill=(255,210,80))
     elif expr=="sleepy":
         for x in ex: d.arc([x-28,ey-10,x+28,ey+25],20,160,fill=K,width=7)
-        d.ellipse([cx-15,cy+70,cx+15,cy+95],fill=(120,40,50)); d.text((cx+170,cy-230),"Zzz",font=font(True,80),fill=(220,230,255))
+        d.ellipse([cx-15,cy+70,cx+15,cy+95],fill=(120,40,50)); d.text((cx+108,cy-285),"Zzz",font=font(True,66),fill=(220,230,255))
     elif expr in("worry","cry"):
         for x in ex: d.ellipse([x-14,ey-14,x+14,ey+14],fill=K)
         d.line([ex[0]-35,ey-30,ex[0]+25,ey-48],fill=K,width=7); d.line([ex[1]+35,ey-30,ex[1]-25,ey-48],fill=K,width=7)   # 걱정 눈썹(안쪽이 위)
@@ -211,11 +211,20 @@ def draw_bg(d,bg,desk):
     elif bg=="class":   # 교실
         d.rectangle([0,0,PW,PH],fill=(250,240,214)); d.rounded_rectangle([90,70,PW-90,420],14,fill=(52,98,80),outline=(160,112,72),width=18)
         d.rectangle([160,395,260,408],fill="white"); d.rectangle([290,395,350,408],fill=(255,220,120))
+    elif bg=="lunch":   # 급식실
+        d.rectangle([0,0,PW,PH],fill=(222,240,232)); d.rectangle([0,560,PW,PH],fill=(202,224,214)); d.rounded_rectangle([60,60,360,180],16,fill="white",outline=(120,170,150),width=8); _ctext(d,210,82,"급식실",font(True,60),(60,120,100))
+        for k in range(3): d.rounded_rectangle([430+k*215,90,610+k*215,400],14,fill=(170,215,250),outline="white",width=12)
+        for k in range(4): d.ellipse([20+k*290,600,190+k*290,650],fill=(150,180,168))
     else: return False
     return True
 def draw_item(d,k,x,y):
     if k=="bread": d.rounded_rectangle([x-95,y-60,x+95,y+60],50,fill=(224,158,84),outline=(150,92,44),width=6); [d.line([x-40+q*40,y-34,x-60+q*40,y+10],fill=(150,92,44),width=7) for q in range(3)]
     elif k=="money": d.rounded_rectangle([x-120,y-58,x+120,y+58],12,fill=(255,206,120),outline=(176,112,40),width=6); _ctext(d,x,y-36,"5천 원",font(True,56),(120,70,20))
+    elif k=="cake":
+        d.rounded_rectangle([x-130,y-70,x+130,y+65],22,fill=(255,236,214),outline=(170,100,70),width=6); d.rounded_rectangle([x-130,y-70,x+130,y-25],22,fill=(255,140,160))
+        for q in(-70,0,70): d.rectangle([x+q-7,y-125,x+q+7,y-70],fill=(120,180,240)); d.ellipse([x+q-13,y-165,x+q+13,y-125],fill=(255,190,50))
+    elif k=="tray":
+        d.rounded_rectangle([x-170,y-50,x+170,y+60],24,fill=(205,212,222),outline=(140,150,165),width=6); d.ellipse([x-145,y-35,x-25,y+45],fill="white"); d.ellipse([x+5,y-35,x+75,y+5],fill=(230,110,80)); d.ellipse([x+85,y-35,x+155,y+5],fill=(120,180,90)); d.rounded_rectangle([x+10,y+15,x+150,y+45],12,fill=(240,200,110))
     elif k=="case":
         d.rounded_rectangle([x-150,y-65,x+150,y+65],36,fill=(255,130,160),outline=(170,50,90),width=6); d.line([x-120,y-20,x+120,y-20],fill="white",width=8); _ctext(d,x+6,y-6,"NEW",font(True,50),"white")
         for sx,sy in((x-175,y-95),(x+180,y-80)): d.polygon([(sx,sy-30),(sx+9,sy-9),(sx+30,sy),(sx+9,sy+9),(sx,sy+30),(sx-9,sy+9),(sx-30,sy),(sx-9,sy-9)],fill=(255,190,40))
@@ -232,7 +241,7 @@ def draw_scene(sc,char,t):
             d.ellipse([110,120,190,200],fill=(255,240,170)); d.ellipse([135,110,205,185],fill=(22,28,60))
             for sx,sy in((300,140),(330,260),(150,300)): d.ellipse([sx-5,sy-5,sx+5,sy+5],fill="white")
         else: d.ellipse([280,120,370,210],fill=(255,210,80))
-    me=sc.get("me"); side=any(k in sc for k in("laptop","phone","usb","daram","paper"))
+    me=sc.get("me"); side=any(k in sc for k in("laptop","phone","usb","daram","paper","rooms"))
     fr=sc.get("friend"); bob=int(7*math.sin(2*math.pi*t*.7)) if sc.get("anim") else 0
     if fr: draw_me(d,800,640-bob,fr,True); side=True
     if me: draw_me(d,(260 if fr else 300) if side else PW//2,(640 if fr else 600)+bob,me)
@@ -266,6 +275,16 @@ def draw_scene(sc,char,t):
             if m.startswith("<"):
                 m=m[1:]; fm=font(True,38); w=d.textlength(m,font=fm); d.rounded_rectangle([610,y,610+w+40,y+70],30,fill="white"); d.text((630,y+12),m,font=fm,fill=INK); y+=95; continue
             fm=font(True,38); w=d.textlength(m,font=fm); d.rounded_rectangle([970-w-40,y,970,y+70],30,fill=(255,235,51)); d.text((970-w-20,y+12),m,font=fm,fill=INK); y+=95
+    if sc.get("rooms"):         # 채팅방 목록: ["이름|마지막 말", ..], "pick" = 손가락이 누른 줄 번호
+        d.rounded_rectangle([540,250,1040,1240],50,fill=(30,30,36)); d.rounded_rectangle([565,300,1015,1190],30,fill="white"); d.text((595,325),"채팅",font=font(True,50),fill=INK)
+        for k,rm in enumerate(sc["rooms"]):
+            nm,ms=rm.split("|"); y=420+k*190
+            if sc.get("pick")==k: d.rectangle([565,y-15,1015,y+155],fill=(255,226,150))
+            d.ellipse([590,y+10,700,y+120],fill=[(120,190,150),(150,160,230),(240,180,120)][k%3]); _ctext(d,645,y+28,nm[0],font(True,56),"white")
+            d.text((722,y+14),nm,font=font(True,44),fill=INK); d.text((722,y+76),ms,font=font(False,32),fill=(120,120,130))
+        if sc.get("pick") is not None:
+            y=420+sc["pick"]*190+70; q=30+14*math.sin(2*math.pi*t*1.5)
+            for rr in(q+26,q): d.ellipse([930-rr,y-rr,930+rr,y+rr],outline=RED,width=8)
     if sc.get("typing"):        # 입력창에 썼다 지웠다
         s0=sc["typing"]; pr=(t%2.0)/2.0; n=int(len(s0)*(min(1,pr/.5) if pr<.6 else max(0,(1-pr)/.4))); n=len(s0) if t<.02 else n
         d.rounded_rectangle([605,1090,975,1170],30,fill="white"); fm=font(False,32); d.text((625,1110),s0[:n]+("|" if int(t*4)%2 else ""),font=fm,fill=INK)

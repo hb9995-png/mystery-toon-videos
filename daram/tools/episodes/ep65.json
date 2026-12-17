@@ -1,0 +1,181 @@
+{
+ "ep": 65,
+ "seed": 6565,
+ "tag": "톡실수",
+ "hook": "톡 잘못 보냈다, 지울까?",
+ "send_target": "채팅방 헷갈려서 톡 자주 잘못 보내는 친구",
+ "cuts": [
+  {
+   "sub": "민재한텐 절대 비밀이야.\n그 톡을, 민재한테 보냈다.",
+   "tone": "scared",
+   "scene": {
+    "anim": true,
+    "bg": "night",
+    "me": "shock",
+    "room": "민재",
+    "phone": [
+     "민재한텐",
+     "절대 비밀이야!",
+     "(읽음)"
+    ]
+   }
+  },
+  {
+   "sub": "얼른 지웠다.\n그런데 이미 읽은 뒤였다.",
+   "tone": "tense",
+   "scene": {
+    "anim": true,
+    "bg": "night",
+    "me": "cry",
+    "room": "민재",
+    "phone": [
+     "(삭제된 메시지입니다)",
+     "(읽음)"
+    ],
+    "think": "망했다…",
+    "ty": 110
+   }
+  },
+  {
+   "sub": "그날 낮, 우리는 민재만 빼고\n단톡방을 하나 만들었다.",
+   "tone": "narr",
+   "scene": {
+    "anim": true,
+    "bg": "day",
+    "me": "smug",
+    "room": "비밀방 (3)",
+    "phone": [
+     "<민재 없지?",
+     "ㅇㅇ 우리 셋뿐",
+     "<절대 들키면 안 됨"
+    ]
+   }
+  },
+  {
+   "sub": "그날 밤, 채팅방 두 개가\n위아래로 붙어 있었다.",
+   "tone": "narr",
+   "scene": {
+    "anim": true,
+    "bg": "night",
+    "me": "sleepy",
+    "rooms": [
+     "민재|내일 봐~",
+     "비밀방|들키면 안 됨",
+     "우리 반|체육복 챙겨!"
+    ]
+   }
+  },
+  {
+   "sub": "졸린 눈으로 누른 방은,\n민재였다.",
+   "tone": "tense",
+   "scene": {
+    "anim": true,
+    "bg": "night",
+    "me": "sleepy",
+    "rooms": [
+     "민재|내일 봐~",
+     "비밀방|들키면 안 됨",
+     "우리 반|체육복 챙겨!"
+    ],
+    "pick": 0
+   }
+  },
+  {
+   "sub": "다음 날, 민재는\n내 눈을 피했다.",
+   "tone": "plain",
+   "scene": {
+    "anim": true,
+    "bg": "class",
+    "me": "worry",
+    "friend": "worry",
+    "think": "봤구나…",
+    "ty": 200
+   }
+  },
+  {
+   "sub": "급식도 따로 먹었다.\n한마디도 안 했다.",
+   "tone": "soft",
+   "scene": {
+    "anim": true,
+    "bg": "lunch",
+    "me": "worry",
+    "think": "뭐라고 하지…",
+    "item": "tray",
+    "at": "mid"
+   }
+  },
+  {
+   "sub": "잘못 보냈다고 쓰려다가,\n또 지웠다.",
+   "tone": "plain",
+   "scene": {
+    "anim": true,
+    "bg": "night",
+    "me": "worry",
+    "room": "민재",
+    "phone": [
+     "(삭제된 메시지입니다)",
+     "(읽음)"
+    ],
+    "typing": "어제 그거 잘못…"
+   }
+  },
+  {
+   "sub": "그때 민재가 먼저 물었다.\n너희, 내 욕 했어?",
+   "tone": "scared",
+   "scene": {
+    "anim": true,
+    "bg": "class",
+    "me": "shock",
+    "friend": "cry",
+    "fsay": "너희…\n내 욕 했어?",
+    "ty": 190
+   }
+  },
+  {
+   "sub": "말없이 지운 게,\n더 수상해 보였던 거다.",
+   "tone": "cold",
+   "scene": {
+    "anim": true,
+    "bg": "class",
+    "me": "shock",
+    "friend": "cry",
+    "fsay": "근데 왜\n지웠는데?",
+    "ty": 190
+   }
+  },
+  {
+   "sub": "결국 다 말했다. 그 방,\n네 생일 파티 준비방이야.",
+   "tone": "relief",
+   "scene": {
+    "anim": true,
+    "bg": "class",
+    "me": "worry",
+    "friend": "shock",
+    "msay": "네 생일 파티\n준비방이야!",
+    "ty": 190
+   }
+  },
+  {
+   "sub": "깜짝 파티는 망했지만,\n민재는 그제야 웃었다.",
+   "tone": "bright",
+   "scene": {
+    "anim": true,
+    "bg": "class",
+    "me": "happy",
+    "friend": "happy",
+    "fsay": "진작 말하지!",
+    "item": "cake",
+    "at": "mid"
+   }
+  },
+  {
+   "sub": "잘못 보냈으면, 지우지만 말고\n바로 말해 줘!",
+   "tone": "bright",
+   "scene": {
+    "bg": "tip",
+    "daram": true,
+    "say": "지우지만 말고\n\"잘못 보냈어!\" 바로 말하기\n보내기 전엔 방 이름 확인"
+   }
+  }
+ ]
+}
