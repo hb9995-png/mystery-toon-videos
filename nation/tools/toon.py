@@ -185,5 +185,101 @@ def s_answer(s):
     body(p,540,960,BLUE,AP,h=1400,w=190); p.limb([(395,1180),(300,1090),(290,980)],BLUE,66); p.limb([(690,1180),(780,1090),(790,980)],BLUE,66); p.oval(246,900,330,984,fill=SKIN,line=LINE); p.oval(750,900,834,984,fill=SKIN,line=LINE)
     face(p,540,950,145,"smile",band=BAND)
     p.rect(210,1400,870,1510,fill=GOLD,r=55); p.text(540,1415,"프로필 링크 → 무료 확인",54,NAVY); return p
+# ---- EP65 빵집 사장(잘못 보낸 돈)
+MINT=(120,176,150); CREAM=(255,246,228); CRUST=(222,160,88)
+def baker(p,x,y,r=135,mood="flat",h=520,w=175,look=0):
+    body(p,x,y,CREAM,MINT,h=h,w=w); face(p,x,y,r,mood,look=look)
+    p.rect(x-r*.82,y-r*1.02,x+r*.82,y-r*.56,fill=WHITE,r=14,line=LINE)
+    for dx,q in((-.55,.5),(.55,.5),(0,.62)): p.oval(x+dx*r-q*r,y-r*1.02-q*r*1.25,x+dx*r+q*r,y-r*1.02+q*r*.35,fill=WHITE,line=LINE)
+    p.rect(x-r*.78,y-r*1.06,x+r*.78,y-r*.62,fill=WHITE,r=10)
+def bread(p,x,y,w=110):
+    p.rect(x-w,y-w*.55,x+w,y+w*.45,fill=CRUST,r=w*.5,line=LINE)
+    for k in(-1,0,1): p.line([(x+k*w*.45-10,y-w*.3),(x+k*w*.45+14,y+w*.02)],(176,112,56),9)
+def phone(p,x0,y0,x1,y1,fill=WHITE):
+    p.rect(x0,y0,x1,y1,fill=(30,30,38),r=60,line=LINE); p.rect(x0+26,y0+32,x1-26,y1-32,fill=fill,r=40)
+def s_b_hook(s):
+    p=P((54,24,36)); 
+    import math
+    for k in range(24):
+        a=k*math.pi/12; p.poly([(700,1000),(700+1700*math.cos(a),1000+1700*math.sin(a)),(700+1700*math.cos(a+.13),1000+1700*math.sin(a+.13))],(74,32,46))
+    baker(p,740,960,165,"shock",h=1400,w=215); sweat(p,950,880); sweat(p,965,1010)
+    phone(p,80,690,520,1330); p.oval(240,750,360,870,fill=(80,170,120)); p.line([(272,812),(295,836),(334,786)],WHITE,14)
+    p.text(300,890,"이체 완료",60,LINE); p.text(300,985,"320만 원",84,RED); p.text(300,1115,"받는 분",40,(120,126,140)); p.text(300,1170,"모르는 이름",56,LINE)
+    p.limb([(600,1330),(560,1260),(500,1200)],CREAM,70); p.oval(450,1140,545,1235,fill=SKIN,line=LINE); return p
+def s_b_shop(s):
+    p=P((214,234,228)); floor(p,1240,(190,206,196)); p.rect(110,440,970,1240,fill=(250,238,214),line=LINE); p.rect(230,330,850,470,fill=(110,70,50),r=18,line=LINE); p.text(540,342,"동네 빵집",84,CREAM)
+    for k in range(8):
+        x=90+k*112.5; c=MINT if k%2==0 else WHITE; p.rect(x,490,x+112.5,610,fill=c,line=LINE,w=5); p.d.pieslice(p._b([x,555,x+112.5,665]),0,180,fill=c,outline=LINE,width=5*K)
+    p.rect(150,710,420,1080,fill=(255,250,232),r=8,line=LINE)
+    for y in(810,920,1030): bread(p,285,y,86); p.line([(152,y+42),(418,y+42)],(150,104,70),8)
+    p.rect(740,710,930,1240,fill=(150,104,70),r=8,line=LINE); p.rect(768,750,902,960,fill=(176,214,230),r=6,line=LINE)
+    baker(p,580,850,130,"smile",h=440); p.limb([(435,1080),(450,1160),(560,1150)],CREAM,60); p.limb([(725,1080),(710,1160),(600,1150)],CREAM,60); bread(p,580,1130,95); return p
+def s_b_dough(s):
+    p=P((50,54,84)); floor(p,1330,(70,70,96)); p.oval(110,330,310,530,fill=(240,236,224),line=LINE); p.line([(210,430),(270,480)],LINE,10); p.line([(210,430),(210,355)],LINE,7); p.text(210,545,"새벽 4시",56,GOLD)
+    p.rect(620,330,960,600,fill=(24,30,58),r=10,line=LINE); p.oval(830,370,900,440,fill=(250,236,180)); p.line([(790,330),(790,600)],LINE,6)
+    baker(p,560,790,140,"tired",h=480)
+    p.rect(-20,1170,W+20,1340,fill=(196,150,104),line=LINE); p.oval(330,1050,700,1230,fill=(250,236,206),line=LINE); p.limb([(420,1000),(390,1090),(440,1130)],CREAM,66); p.oval(400,1090,490,1170,fill=SKIN,line=LINE)
+    p.limb([(700,1000),(800,1080),(820,1010)],CREAM,66); phone(p,760,820,930,1080,(210,240,226)); p.text(845,900,"송금",54,(40,120,90)); p.oval(800,1020,890,1105,fill=SKIN,line=LINE)
+    p.rect(70,940,270,1200,fill=(240,232,214),r=20,line=LINE); p.text(170,1030,"밀가루",54,(120,80,50)); return p
+def s_b_send(s):
+    p=P((198,224,214)); phone(p,210,330,870,1330); p.text(540,410,"이체하기",60,LINE); p.line([(270,510),(810,510)],(220,224,230),6)
+    p.text(540,560,"밀가루 · 버터 대금",56,(110,118,135)); p.text(540,670,"3,200,000원",86,NAVY); p.rect(290,850,790,960,fill=(240,243,247),r=24); p.text(540,868,"한 달 재료값",56,(90,98,116))
+    p.rect(290,1090,790,1220,fill=(60,150,110),r=40); p.text(540,1108,"보내기",68,WHITE)
+    p.limb([(1060,1500),(900,1330),(760,1220)],SKIN,84); p.oval(712,1160,800,1248,fill=SKIN,line=LINE); return p
+def s_b_call(s):
+    p=P((250,226,196)); floor(p,1250,(214,180,146)); baker(p,540,880,160,"shock",h=1400,w=205)
+    p.limb([(720,1160),(820,1080),(720,950)],CREAM,70); p.rect(676,810,750,1010,fill=(30,30,38),r=22,line=LINE); p.oval(690,900,780,985,fill=SKIN,line=LINE); sweat(p,330,800)
+    bubble(p,130,330,950,590,"사장님, 아직\n입금 안 하셨는데요?",76,(740,700)); return p
+def s_b_digit(s):
+    p=P((120,40,48)); 
+    for q,(y,t,c,l) in enumerate(((430,"맞는 계좌",(60,150,110),"7"),(850,"보낸 계좌",RED,"1"))):
+        p.rect(90,y,990,y+340,fill=WHITE,r=40,line=LINE); p.rect(130,y+36,440,y+120,fill=c,r=40); p.text(285,y+44,t,52,WHITE)
+        for k,ch in enumerate("123-●●-4●●"+l):
+            x=160+k*76; col=LINE
+            if k==10: p.rect(x-42,y+150,x+42,y+290,fill=GOLD,r=16,line=RED if q else LINE,w=8); col=c
+            if ch=="●": p.oval(x-18,y+204,x+18,y+240,fill=(170,176,190))
+            else: p.text(x,y+150,ch,92,col)
+    p.poly([(905,1290),(935,1230),(965,1290)],GOLD,LINE); return p
+def s_b_bank(s):
+    p=P((208,220,238)); p.rect(0,330,W,420,fill=(70,100,160)); p.text(540,338,"은행 창구",62,WHITE)
+    body(p,690,760,(70,90,140),h=560); face(p,690,760,135,"worry",hair="long",look=-10); p.poly([(650,925),(730,925),(690,1000)],WHITE,LINE,5)
+    p.rect(-20,1130,W+20,H+40,fill=(232,236,244),line=LINE); p.line([(0,1195),(W,1195)],(170,180,200),8)
+    p.rect(130,1010,400,1130,fill=(60,66,84),r=12,line=LINE); p.limb([(560,1010),(520,1090),(440,1100)],(70,90,140),60); p.oval(400,1060,480,1140,fill=SKIN,line=LINE)
+    bubble(p,70,470,600,740,"받은 분이\n연락을 안 받아요",64,(570,810)); return p
+def s_b_wall(s):
+    p=P((58,64,92)); floor(p,1250,(44,48,72)); p.rect(170,380,910,900,fill=(84,92,124),r=20,line=LINE); p.rect(210,420,870,860,fill=(150,156,172),r=12,line=LINE)
+    p.oval(400,500,680,780,fill=(196,202,214),line=LINE,w=10); 
+    import math
+    for k in range(8): a=k*math.pi/4; p.line([(540,640),(540+118*math.cos(a),640+118*math.sin(a))],(110,116,134),12)
+    p.oval(500,600,580,680,fill=(110,116,134),line=LINE); p.rect(255,600,370,700,fill=RED,r=14,line=LINE); p.text(312,614,"잠김",46,WHITE)
+    baker(p,540,1090,125,"pain",h=1400,w=170); sweat(p,720,1030); return p
+def s_b_twice(s):
+    p=P((236,224,206)); floor(p,1250,(206,188,164))
+    for k,(y,t) in enumerate(((380,"잘못 보낸 돈"),(610,"다시 보낸 돈"))):
+        p.rect(110,y,970,y+190,fill=WHITE,r=30,line=LINE); p.text(350,y+58,t,56,LINE); p.text(745,y+46,"-320만 원",76,RED)
+    baker(p,540,1010,135,"tired",h=1400,w=185); sweat(p,715,930)
+    p.poly([(250,1180),(470,1180),(450,1330),(270,1330)],(150,100,64),LINE); p.poly([(830,1180),(610,1180),(630,1330),(810,1330)],(150,100,64),LINE); return p
+def s_b_neighbor(s):
+    p=P((250,228,190)); floor(p,1250,(214,186,146)); body(p,310,830,(226,130,90),h=430); face(p,310,830,130,"flat",hair="long",look=12)
+    baker(p,780,850,130,"worry",h=410); p.limb([(440,1040),(530,1100),(590,1010)],(226,130,90),60); p.oval(548,950,628,1030,fill=SKIN,line=LINE)
+    p.text(850,345,"11개월 뒤",58,(150,90,50)); bubble(p,70,430,790,650,"그 돈, 1년 지나면\n신청도 못 해요",72,(330,690)); return p
+def s_b_cal(s):
+    p=P((236,228,212)); p.rect(130,320,950,1245,fill=WHITE,r=30,line=LINE); p.rect(130,320,950,490,fill=RED,r=30,line=LINE); p.text(540,342,"잘못 보낸 날부터",76,WHITE)
+    for x in(300,780): p.rect(x-14,270,x+14,370,fill=(90,90,100),r=14,line=LINE,w=4)
+    for r in range(3):
+        for c in range(4):
+            x=165+c*190; y=520+r*236; k=r*4+c; on=k<11
+            p.rect(x,y,x+176,y+222,fill=(250,247,240) if on else GOLD,r=16,line=(206,200,190) if on else LINE,w=5); p.text(x+88,y+14,f"{k+1}달",50,(150,150,160) if on else NAVY)
+            if on: p.line([(x+48,y+104),(x+128,y+190)],(170,178,196),11); p.line([(x+128,y+104),(x+48,y+190)],(170,178,196),11)
+            else: p.text(x+88,y+86,"3주\n남음",54,RED,1.15)
+    return p
+def s_b_hope(s):
+    p=P((16,24,46)); p.oval(90,400,990,1300,fill=(28,44,80)); p.oval(200,510,880,1190,fill=(44,68,112)); baker(p,540,880,165,"shock",h=1400,w=215)
+    p.rect(200,330,880,490,fill=GOLD,r=76,line=LINE); p.text(540,352,"돌려받게 도와준다?",72,NAVY)
+    p.poly([(250,1180),(830,1180),(890,1340),(190,1340)],(70,78,100),LINE); p.oval(510,1230,570,1290,fill=(190,220,240)); return p
+def s_b_answer(s):
+    p=P(NAVY); p.oval(-100,830,1180,2110,fill=(28,56,104)); p.text(540,240,s["name"],112,GOLD); p.text(540,400,s["sum"],72,WHITE); y=p.text(540,515,s["cond"],46,(206,216,234),1.35)
+    baker(p,540,1010,140,"smile",h=1400,w=190); p.limb([(395,1230),(300,1140),(290,1030)],CREAM,66); p.limb([(690,1230),(780,1140),(790,1030)],CREAM,66); p.oval(246,950,330,1034,fill=SKIN,line=LINE); p.oval(750,950,834,1034,fill=SKIN,line=LINE)
+    p.rect(210,1400,870,1510,fill=GOLD,r=55); p.text(540,1415,"프로필 링크 → 무료 확인",54,NAVY); return p
 SC={k[2:]:v for k,v in list(globals().items()) if k.startswith("s_")}
 def toon(s,i=0,n=0): return SC[s["scene"]](s).im
