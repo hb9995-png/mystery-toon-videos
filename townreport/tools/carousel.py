@@ -204,12 +204,13 @@ def rank_summary(sp, n):
     d.text((56, 120), sp['sum_title'], font=fit(d, sp['sum_title'], FB, 96, 968), fill=INK)
     shadow_card(im, (56, 290, 1024, 1000), outline=INK, ow=4); d = ImageDraw.Draw(im)
     for j, it in enumerate(sorted(sp['items'], key=lambda x: x['rank'])):
-        y = 320 + j * 134
+        step = 134 if len(sp['items']) > 3 else 228
+        y = 320 + (step - 134) // 2 + j * step
         d.text((100, y + 10), f"{it['rank']}", font=F(FB, 80), fill=RED if it['rank'] == 1 else INK)
         d.text((200, y + 14), it['name'], font=F(FB, 56), fill=INK)
         d.text((200, y + 86), it['city'], font=F(FM, 28), fill=MUTED)
         tw = d.textlength(it['stat'], font=F(FBo, 48)); d.text((984 - tw, y + 30), it['stat'], font=F(FBo, 48), fill=INK)
-        if j < 4: d.line((100, y + 128, 984, y + 128), fill=LINE, width=2)
+        if j < len(sp['items']) - 1: d.line((100, y + (step + 128) // 2, 984, y + (step + 128) // 2), fill=LINE, width=2)
     for k, ln in enumerate(sp['sum_note']): d.text((60, 1030 + k * 46), ln, font=F(FM, 32), fill=MUTED)
     d.rounded_rectangle((56, 1150, 1024, 1250), 30, fill=INK)
     text_c(d, W / 2, 1170, sp['cta'], fit(d, sp['cta'], FB, 46, 900), PAPER)
