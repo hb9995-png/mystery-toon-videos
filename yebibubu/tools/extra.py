@@ -769,3 +769,37 @@ def brush(x, y, s=1.0, rot=-30, col='#E06C7A'):
     return (f'<g transform="translate({x} {y}) rotate({rot}) scale({s})" stroke="{INK}" stroke-width="5" stroke-linejoin="round">'
             f'<rect x="-10" y="-150" width="20" height="150" rx="8" fill="{col}"/><rect x="-14" y="-185" width="28" height="38" rx="4" fill="#D9D9D9"/>'
             f'<path d="M-14 -185 Q -22 -230 0 -250 Q 22 -230 14 -185 Z" fill="#F4E3C3"/></g>')
+
+
+def heel(x, y, s=1.0, col='#FFFFFF', flip=False):
+    """하이힐 한 짝(옆모습). (x, y) 는 밑창 앞코 아래."""
+    f = -1 if flip else 1
+    return (f'<g transform="translate({x} {y}) scale({f * s} {s})" stroke="{INK}" stroke-width="5" stroke-linejoin="round">'
+            f'<path d="M0 0 Q -10 -34 30 -40 Q 80 -48 120 -90 L 150 -110 Q 166 -104 162 -80 L 150 0 H 136 L 140 -62 Q 100 -30 60 -14 Q 30 0 0 0 Z" fill="{col}"/>'
+            f'<path d="M30 -40 Q 70 -60 120 -90" fill="none" stroke-width="3"/>'
+            f'<circle cx="92" cy="-62" r="9" fill="#FFD86A"/></g>')
+
+
+def sneaker(x, y, s=1.0, col='#FFFFFF', deco=False, flip=False):
+    """운동화 한 짝(옆모습). (x, y) 는 밑창 앞코 아래. deco=True 면 진주·리본 장식."""
+    f = -1 if flip else 1
+    out = (f'<g transform="translate({x} {y}) scale({f * s} {s})" stroke="{INK}" stroke-width="5" stroke-linejoin="round">'
+           f'<path d="M0 0 Q -8 -40 30 -50 L 80 -64 Q 96 -110 130 -112 L 176 -108 Q 186 -60 184 -20 L 184 0 Z" fill="{col}"/>'
+           f'<rect x="-6" y="-14" width="196" height="18" rx="9" fill="#F2EEE8"/>'
+           f'<path d="M92 -86 l 28 10 M 98 -72 l 28 10 M 86 -100 l 26 8" stroke-width="4"/>')
+    if deco:
+        for i, (px, py) in enumerate(((40, -36), (62, -44), (150, -40), (164, -60), (140, -70))):
+            out += f'<circle cx="{px}" cy="{py}" r="8" fill="#FFF8E8" stroke-width="3"/>'
+        out += f'<path d="M150 -110 c -30 -30 -46 6 0 0 c 30 -30 46 6 0 0" fill="#FFB3C1" stroke-width="4"/>'
+    return out + '</g>'
+
+
+def shoe_box(x, y, w=260, h=150, col='#FFFFFF', lid='#FFB3C1', open_=False):
+    """신발 상자. (x, y) 왼쪽 위. open_=True 면 뚜껑이 뒤로 기대어 있다."""
+    s = f'<g stroke="{INK}" stroke-width="5" stroke-linejoin="round">'
+    if open_:
+        s += f'<path d="M{x + 10} {y} L {x + 40} {y - 110} H {x + w + 20} L {x + w - 10} {y} Z" fill="{lid}"/>'
+        s += f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8" fill="{col}"/>'
+    else:
+        s += f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8" fill="{col}"/><rect x="{x - 8}" y="{y - 10}" width="{w + 16}" height="40" rx="8" fill="{lid}"/>'
+    return s + '</g>'
