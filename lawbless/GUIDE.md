@@ -30,3 +30,6 @@
 ## 내레이션 이야기형 (2026-12-14~18 노출 실험, EP.68~)
 - `tools/episodes/epNN.json` 의 "cuts"(chat/pic, sub=내레이션 문장, tone) → `python3 tools/voice_build.py ep.json <tts2.py·prosody.py 폴더> <wav폴더> 1 1.1` → `python3 tools/story.py ep.json <wav폴더> out.mp4`.
 - 장면 그림은 cards.py 의 story_scene(chat 휴대폰 문자, pic: calendar/movein/sold/money/boxes/call/cafe/bill/apartment/calc/truck/paper/doorsale/receipt/openbox/question/verdict). 컷 3~5초, 판결은 마지막 컷(5초 이하)에만.
+
+## 글자 전용 화면 (2026-12-20 사용자 결정, EP.75~)
+- 영상에 그림·아이콘·이모지 그림·사진·프로필 그림을 넣지 않는다. `python3 tools/type_cards.py ep.json out.mp4` 로 만든다("pages" 형식은 cards.py 와 같다). cards.py 의 장면 그림 기능은 쓰지 않는다.
