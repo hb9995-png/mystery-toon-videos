@@ -803,3 +803,27 @@ def shoe_box(x, y, w=260, h=150, col='#FFFFFF', lid='#FFB3C1', open_=False):
     else:
         s += f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8" fill="{col}"/><rect x="{x - 8}" y="{y - 10}" width="{w + 16}" height="40" rx="8" fill="{lid}"/>'
     return s + '</g>'
+
+
+def envelope(x, y, w=220, h=140, label='', col='#FFFFFF', rot=0, size=30, open_=False):
+    """축의금 봉투. (x, y) 왼쪽 위. label 이 있으면 가운데에 세로 대신 가로로 적는다."""
+    s = f'<g transform="rotate({rot} {x + w / 2} {y + h / 2})" stroke="{INK}" stroke-width="5" stroke-linejoin="round">'
+    s += f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8" fill="{col}"/>'
+    if open_:
+        s += f'<path d="M{x} {y} L {x + w / 2} {y - h * .45} L {x + w} {y}" fill="{col}"/>'
+    else:
+        s += f'<path d="M{x} {y} L {x + w / 2} {y + h * .45} L {x + w} {y}" fill="none"/>'
+    s += '</g>'
+    if label:
+        s += f'<g transform="rotate({rot} {x + w / 2} {y + h / 2})">' + T(x + w / 2, y + h * .82, label, size, 'j', ROSE) + '</g>'
+    return s
+
+
+def envelope_pile(x, y, n=7, seed=3):
+    """바닥에 쌓인 봉투 더미. (x, y) 대략 중심."""
+    import random
+    r = random.Random(seed); s = ''
+    for i in range(n):
+        s += envelope(x - 200 + r.randint(0, 260), y - 40 + r.randint(0, 70), 170, 105,
+                      col=r.choice(['#FFFFFF', '#FFF7E8', '#FDF1F3']), rot=r.randint(-25, 25))
+    return s
