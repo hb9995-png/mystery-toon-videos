@@ -177,7 +177,7 @@ def rank_slide(sp, it, page, n):
     d.text((56, 120), f"{it['rank']}위", font=F(FB, 170), fill=RED)
     x = 56 + d.textlength(f"{it['rank']}위", font=F(FB, 170)) + 36
     d.text((x, 150), it['city'], font=F(FBo, 44), fill=MUTED)
-    mw = (W - 56 - 240 - 20 - x) if it['rank'] == 1 else (1024 - x)
+    mw = 1024 - x
     d.text((x, 200), it['name'], font=fit(d, it['name'], FB, 92, mw), fill=INK)
     m = {'ep': sp['ep'], 'adm_nm': it['adm_nm'], 'mapkey': it['key'], 'pins': it.get('pins', [])}
     mp = rounded(map_img(m, 968, 640), 28); im.alpha_composite(mp, (56, 360))
@@ -188,8 +188,7 @@ def rank_slide(sp, it, page, n):
         f = F(FBo, 40); tw = d.textlength(it['note'], font=f)
         d.rounded_rectangle((984 - tw - 40, 1140, 984, 1210), 30, fill=RED)
         d.text((984 - tw - 20, 1146), it['note'], font=f, fill=PAPER)
-    if it['rank'] == 1:
-        im.alpha_composite(stamp('1위', 240), (W - 56 - 240, 100))
+    # 1위 도장 그림은 12/20 규칙(그림 금지)으로 뺐다. 큰 '1위' 글자로 충분.
     if it.get('tease'): tease(im, it['tease'], 920)
     return im
 
