@@ -827,3 +827,27 @@ def envelope_pile(x, y, n=7, seed=3):
         s += envelope(x - 200 + r.randint(0, 260), y - 40 + r.randint(0, 70), 170, 105,
                       col=r.choice(['#FFFFFF', '#FFF7E8', '#FDF1F3']), rot=r.randint(-25, 25))
     return s
+
+
+def ladle(x, y, s=1.0, rot=0):
+    """국자. (x, y) 는 손잡이 쥐는 곳, 위로 뻗는다."""
+    return (f'<g transform="translate({x} {y}) rotate({rot}) scale({s})" stroke="{INK}" stroke-width="5" stroke-linejoin="round">'
+            f'<rect x="-8" y="-120" width="16" height="150" rx="8" fill="#C9CED6"/><path d="M-42 -160 H 42 Q 40 -112 0 -110 Q -40 -112 -42 -160 Z" fill="#DDE3EA"/></g>')
+
+
+def apron(x, y, s=1.0, col='#FFD86A'):
+    """char(x, y, s) 몸 앞에 두르는 앞치마. x, y, s 는 char 에 넣은 값 그대로."""
+    return (f'<g transform="translate({x} {y}) scale({s})" stroke="{INK}" stroke-width="5" stroke-linejoin="round">'
+            f'<path d="M-34 143 H 34 L 44 180 Q 70 200 66 258 H -66 Q -70 200 -44 180 Z" fill="{col}"/>'
+            f'<rect x="-26" y="200" width="52" height="34" rx="8" fill="#fff"/></g>')
+
+
+def stew_pot(x, y, s=1.0, col='#E2574C'):
+    """김 나는 찜 냄비. (x, y) 는 밑바닥 가운데."""
+    food = ''.join(f'<ellipse cx="{a}" cy="{b}" rx="30" ry="18" fill="{c}"/>' for a, b, c in
+                   ((-70, -128, '#9A5B34'), (-10, -138, '#F2A65A'), (50, -130, '#9A5B34'), (90, -122, '#9CCB7E'), (-30, -118, '#8A4E2B'), (25, -116, '#F2A65A')))
+    steam = ''.join(f'<path d="M{a} -180 q -18 -24 0 -46 t 0 -46" fill="none" stroke="#C9B8A8" stroke-width="7" stroke-linecap="round"/>' for a in (-60, 0, 60))
+    return (f'<g transform="translate({x} {y}) scale({s})" stroke="{INK}" stroke-width="5" stroke-linejoin="round">{steam}'
+            f'<rect x="-178" y="-96" width="50" height="30" rx="12" fill="{col}"/><rect x="128" y="-96" width="50" height="30" rx="12" fill="{col}"/>'
+            f'<ellipse cx="0" cy="-122" rx="140" ry="36" fill="#6E3B22"/>{food}'
+            f'<path d="M-140 -122 Q 0 -60 140 -122 V -30 Q 140 0 110 0 H -110 Q -140 0 -140 -30 Z" fill="{col}"/></g>')
