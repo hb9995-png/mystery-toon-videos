@@ -64,6 +64,44 @@ def render(ep,outdir):
                 d.text((bx+30,by+14),txt,font=sb,fill=BROWN)
             img.save(f"{outdir}/{n:05d}.png"); n+=1
     return n/FPS
+# ---------- 글자 전용 (2026-12-20 사용자 요청: 그림 전부 금지) ----------
+# episode.json 에 "type_only": true. slides[i] = {"tag","title","body","mark":형광 칠할 title 줄 번호,"hook"|"end","dur"}
+TYPE_BG=[((24,30,66),(44,58,120)),((255,248,232),(255,232,196)),((232,242,255),(200,222,252)),((255,238,234),(255,212,204)),((18,74,62),(30,116,94)),((24,30,66),(44,58,120))]
+def render_type(ep,outdir):
+    slides=ep["slides"]; n=0
+    for si,s in enumerate(slides):
+        a,b=TYPE_BG[-1] if s.get("end") else TYPE_BG[4] if s.get("answer") else TYPE_BG[0] if s.get("hook") else TYPE_BG[1+(si-1)%3]
+        dark=sum(a)<380; fg=(255,255,255) if dark else (28,32,60); sub=(226,234,255) if dark else (70,66,84)
+        mk=(255,221,64); acc=(255,221,64) if dark else (226,74,40)
+        g=np.linspace(0,1,H)[:,None,None]; arr=np.array(a)*(1-g)+np.array(b)*g
+        bg=Image.fromarray(np.repeat(arr,W,1).round().astype(np.uint8),"RGB")
+        d0=ImageDraw.Draw(bg); hk=bool(s.get("hook")); tl=s["title"].split("\n"); bl=s["body"].split("\n") if s.get("body") else []
+        tf=fit(d0,s["title"],True,168 if hk else 132,W-150); bf=fit(d0,s["body"],False,70,W-190) if bl else None; gf=font(True,54)
+        th=int(tf.size*1.38); bh=int(bf.size*1.55) if bl else 0; tagh=120 if s.get("tag") else 0
+        y=(H-(tagh+th*len(tl)+(70+bh*len(bl) if bl else 0)))//2-60
+        items=[]                                   # (종류, y, 글, 글꼴, 색, 등장 시각)
+        if tagh: items.append(("tag",y,s["tag"],gf,acc,0.0)); y+=tagh
+        for k,l in enumerate(tl): items.append(("mark" if s.get("mark")==k else "t",y,l,tf,fg,0.05+0.14*k)); y+=th
+        y+=70
+        for k,l in enumerate(bl): items.append(("b",y,l,bf,acc if l.startswith("제일 중요한") else sub,0.40+0.16*k)); y+=bh
+        N=int(s.get("dur",2.5)*FPS)
+        for i in range(N):
+            t=i/FPS; lay=Image.new("RGBA",(W,H),fg+(0,)); 
+            for kind,yy,l,f,col,t0 in items:
+                p=1.0 if hk else ease((t-t0)/0.28)
+                if p<=0: continue
+                one=Image.new("RGBA",(W,H),col+(0,)); d=ImageDraw.Draw(one); w=d.textlength(l,font=f); x=(W-w)/2; dy=(1-p)*46; al=int(255*p)
+                if kind=="mark":
+                    q=ease((t-t0-0.12)/0.35) if not hk else 1.0; pad=24
+                    if q>0: d.rectangle([x-pad,yy+dy+f.size*.16,x-pad+(w+2*pad)*q,yy+dy+f.size*1.34],fill=mk+(al,))
+                    c=(28,32,60) if q>.5 else col
+                else: c=col
+                d.text((x,yy+dy),l,font=f,fill=c+(al,))
+                lay=Image.alpha_composite(lay,one)
+            z=1+0.045*i/max(1,N-1); cx,cy=W/2,H/2      # 천천히 확대
+            lay=lay.transform((W,H),Image.AFFINE,(1/z,0,cx-cx/z,0,1/z,cy-cy/z),resample=Image.BICUBIC)
+            img=bg.copy(); img.paste(lay,(0,0),lay); img.save(f"{outdir}/{n:05d}.png",compress_level=1); n+=1
+    return n/FPS
 NOTES={'C3':130.81,'D3':146.83,'E3':164.81,'F3':174.61,'G3':196.0,'A3':220.0,'B3':246.94,'C4':261.63,'D4':293.66,'E4':329.63,'F4':349.23,'G4':392.0,'A4':440.0,'B4':493.88,'C5':523.25,'D5':587.33,'E5':659.25,'F5':698.46,'G5':783.99}
 PROGS=[[['C4','E4','G4','C3'],['G3','B3','D4','G3'],['A3','C4','E4','A3'],['F3','A3','C4','F3']],
        [['F3','A3','C4','F3'],['G3','B3','D4','G3'],['E3','G3','B3','E3'],['A3','C4','E4','A3']],
@@ -344,6 +382,6 @@ if __name__=="__main__":
     if "cuts" in ep:
         print("ok",out,round(story(ep,sys.argv[4] if len(sys.argv)>4 else None,out,seed),1)); sys.exit(0)
     tmp=tempfile.mkdtemp(); fr=os.path.join(tmp,"f"); os.makedirs(fr)
-    dur=render(ep,fr); wav=os.path.join(tmp,"m.wav"); music(wav,dur,seed)
+    dur=(render_type if ep.get("type_only") else render)(ep,fr); wav=os.path.join(tmp,"m.wav"); music(wav,dur,seed)
     subprocess.run(["ffmpeg","-y","-loglevel","error","-framerate",str(FPS),"-i",f"{fr}/%05d.png","-i",wav,"-c:v","libx264","-preset","veryfast","-crf","21","-pix_fmt","yuv420p","-c:a","aac","-b:a","160k","-shortest","-movflags","+faststart",out],check=True)
     print("ok",out,round(dur,1))

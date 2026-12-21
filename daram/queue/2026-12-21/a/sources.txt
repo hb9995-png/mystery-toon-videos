@@ -1,0 +1,4 @@
+2026-12-21 확인
+- 삼성전자 최적의 배터리 사용환경 https://www.samsung.com/sec/support/galaxy-battery/care-and-maintenance/ : 적정 사용온도 0~35°C, 저온에서 배터리 성능이 저하되어 전원이 갑자기 꺼질 수 있음
+- 디지털데일리 https://www.ddaily.co.kr/page/view/2026040618203748568 : 저온에서 이온 이동 저항이 커지고 전압이 떨어져 전원 차단
+- The Weather Network(dpa) https://www.theweathernetwork.com/ca/news/article/why-phones-die-in-the-cold : 반응 둔화·전압 강하, 안주머니 보관, 라디에이터 위 금지, 천천히 녹이기, 결로 주의
