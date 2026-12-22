@@ -851,3 +851,13 @@ def stew_pot(x, y, s=1.0, col='#E2574C'):
             f'<rect x="-178" y="-96" width="50" height="30" rx="12" fill="{col}"/><rect x="128" y="-96" width="50" height="30" rx="12" fill="{col}"/>'
             f'<ellipse cx="0" cy="-122" rx="140" ry="36" fill="#6E3B22"/>{food}'
             f'<path d="M-140 -122 Q 0 -60 140 -122 V -30 Q 140 0 110 0 H -110 Q -140 0 -140 -30 Z" fill="{col}"/></g>')
+
+
+def office_front(y0=70, y1=900, sign='민원실'):
+    """관공서 건물 앞: 벽, 간판, 유리문 두 짝. 패널 안쪽(70~1010)에 깐다."""
+    s = f'<rect x="70" y="{y0}" width="940" height="{y1 - y0}" fill="#E6E1D8"/>'
+    s += f'<g stroke="{INK}" stroke-width="5"><rect x="330" y="{y0 + 40}" width="420" height="100" rx="16" fill="#4E6A8C"/>'
+    s += f'<rect x="380" y="{y0 + 180}" width="320" height="{y1 - y0 - 180}" fill="#BFDCEB"/>'
+    s += f'<path d="M540 {y0 + 180} V {y1}"/><path d="M400 {y0 + 230} l 60 -30 M570 {y0 + 230} l 60 -30" stroke="#fff" stroke-width="6"/>'
+    s += f'<rect x="505" y="{y0 + 420}" width="14" height="70" rx="6" fill="#9AA4AE"/><rect x="561" y="{y0 + 420}" width="14" height="70" rx="6" fill="#9AA4AE"/></g>'
+    return s + T(540, y0 + 108, sign, 54, 'j', '#fff')
