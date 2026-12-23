@@ -1,0 +1,5 @@
+2026-12-23 확인
+- Live Science, Why isn't the darkest time of the year also the coldest? https://www.livescience.com/planet-earth/weather/why-isnt-the-darkest-time-of-the-year-also-the-coldest : 가장 추운 때는 동지 약 한 달 뒤, 북반구는 1월 중순쯤. 호수·바다·땅이 여름·가을의 열을 공기보다 오래 붙잡고 있어서 늦게 반응
+- AIP Inside Science, Solstice Shmolstice https://www.aip.org/inside-science/solstice-shmolstice-why-the-coldest-days-are-still-to-come : 계절 지연(seasonal lag). 땅과 바다가 태양 에너지를 흡수했다가 천천히 내놓기 때문
+- National Geographic, What is perihelion https://www.nationalgeographic.com/science/article/what-is-perihelion-earth-orbit : 근일점은 동지 약 2주 뒤(2026년 1월 3일), 계절은 거리 아니라 자전축 기울기가 주원인
+- Space.com https://www.space.com/stargazing/the-largest-sun-of-2026-rises-today-as-earth-draws-closest-to-our-parent-star : 근일점 1월 3일, 계절은 23.4도 자전축 기울기 때문
