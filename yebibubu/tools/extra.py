@@ -861,3 +861,31 @@ def office_front(y0=70, y1=900, sign='민원실'):
     s += f'<path d="M540 {y0 + 180} V {y1}"/><path d="M400 {y0 + 230} l 60 -30 M570 {y0 + 230} l 60 -30" stroke="#fff" stroke-width="6"/>'
     s += f'<rect x="505" y="{y0 + 420}" width="14" height="70" rx="6" fill="#9AA4AE"/><rect x="561" y="{y0 + 420}" width="14" height="70" rx="6" fill="#9AA4AE"/></g>'
     return s + T(540, y0 + 108, sign, 54, 'j', '#fff')
+
+
+def taped_box(x, y, w=300, h=220, label='열지 마!'):
+    """테이프를 겹겹이 감은 상자. (x, y) 왼쪽 위."""
+    s = (f'<g stroke="{INK}" stroke-width="5" stroke-linejoin="round"><rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#D9A86C"/>'
+         f'<rect x="{x + w / 2 - 24}" y="{y}" width="48" height="{h}" fill="#E8D9B8" opacity=".95"/>')
+    for i, r in enumerate((-18, 14, -6)):
+        s += f'<rect x="{x - 10}" y="{y + h * (.22 + i * .2)}" width="{w + 20}" height="34" fill="#E8D9B8" transform="rotate({r * .5} {x + w / 2} {y + h * (.22 + i * .2) + 17})"/>'
+    if label:
+        s += f'<rect x="{x + w * .18}" y="{y + h * .74}" width="{w * .64}" height="{h * .22}" rx="10" fill="#fff"/>'
+    return s + '</g>' + (T(x + w / 2, y + h * .91, label, h * .16, 'j', '#B53A3A') if label else '')
+
+
+def ticket(x, y, w=220, h=100, rot=0, label='영화표', col='#FFD0D6'):
+    """영화표 한 장. (x, y) 가운데."""
+    return (f'<g transform="translate({x} {y}) rotate({rot})" stroke="{INK}" stroke-width="4">'
+            f'<rect x="{-w / 2}" y="{-h / 2}" width="{w}" height="{h}" rx="10" fill="{col}"/>'
+            f'<path d="M{w / 2 - 50} {-h / 2} V {h / 2}" stroke-dasharray="8 8"/></g>'
+            + f'<g transform="translate({x} {y}) rotate({rot})">' + T(-25, 12, label, h * .32, 'j', INK) + '</g>')
+
+
+def open_box(x, y, w=380, h=230, inner=''):
+    """뚜껑이 열린 상자. inner 는 상자 위로 비어져 나온 물건(상자 앞면이 그 아래를 가림)."""
+    return (f'<g stroke="{INK}" stroke-width="5" stroke-linejoin="round">'
+            f'<path d="M{x} {y} L {x - 60} {y - 90} L {x + 40} {y - 70} L {x + 50} {y} Z" fill="#C8955A"/>'
+            f'<path d="M{x + w} {y} L {x + w + 60} {y - 90} L {x + w - 40} {y - 70} L {x + w - 50} {y} Z" fill="#C8955A"/>'
+            f'<rect x="{x}" y="{y - 20}" width="{w}" height="30" fill="#8C6A4E"/></g>' + inner
+            + f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#D9A86C" stroke="{INK}" stroke-width="5"/>')
