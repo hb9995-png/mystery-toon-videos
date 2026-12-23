@@ -180,7 +180,7 @@ def rank_slide(sp, it, page, n):
     mw = 1024 - x
     d.text((x, 200), it['name'], font=fit(d, it['name'], FB, 92, mw), fill=INK)
     m = {'ep': sp['ep'], 'adm_nm': it['adm_nm'], 'mapkey': it['key'], 'pins': it.get('pins', [])}
-    mp = rounded(map_img(m, 968, 640), 28); im.alpha_composite(mp, (56, 360))
+    mp = rounded(map_img(m, 968, 640, focus=it.get('focus', False)), 28); im.alpha_composite(mp, (56, 360))
     shadow_card(im, (56, 1030, 1024, 1250)); d = ImageDraw.Draw(im)
     d.text((96, 1050), it['stat_label'], font=F(FBo, 36), fill=MUTED)
     d.text((96, 1100), it['stat'], font=F(FB, 96), fill=INK)
