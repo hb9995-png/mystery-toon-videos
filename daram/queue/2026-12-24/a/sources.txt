@@ -1,0 +1,3 @@
+2026-12-24 확인
+- Rohrer, Dedrick & Burgess (2014), Psychonomic Bulletin & Review https://link.springer.com/article/10.3758/s13423-014-0588-3 : 대부분 과제는 같은 방법으로 푸는 문제 묶음. 섞어 풀기는 문제를 보고 방법을 골라야 함. 중1 140명, 2주 뒤 깜짝 시험 72% vs 38%
+- 미국 교육과학연구원(IES) Efficacy Study of Interleaved Mathematics Practice https://ies.ed.gov/use-work/awards/efficacy-study-interleaved-mathematics-practice : 섞어 풀기는 문제마다 알맞은 방법을 고르게 함. 중1 787명 실험, 깜짝 시험 61% vs 38%
