@@ -889,3 +889,21 @@ def open_box(x, y, w=380, h=230, inner=''):
             f'<path d="M{x + w} {y} L {x + w + 60} {y - 90} L {x + w - 40} {y - 70} L {x + w - 50} {y} Z" fill="#C8955A"/>'
             f'<rect x="{x}" y="{y - 20}" width="{w}" height="30" fill="#8C6A4E"/></g>' + inner
             + f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#D9A86C" stroke="{INK}" stroke-width="5"/>')
+
+
+def beanie(x, y, s=1.0, col='#E06C7A', band='#F7C8D2', rot=0, worn=False):
+    """방울 털모자. (x, y) 는 모자 아래 가운데. worn=True 면 보풀 난 낡은 모자."""
+    g = (f'<g transform="translate({x} {y}) rotate({rot}) scale({s})" stroke="{INK}" stroke-width="5" stroke-linejoin="round">'
+         f'<path d="M-100 -40 C -100 -150 100 -150 100 -40 Z" fill="{col}"/>'
+         f'<path d="M-50 -120 V -50 M 0 -132 V -50 M 50 -120 V -50" stroke-width="3" opacity=".5" fill="none"/>'
+         f'<rect x="-112" y="-48" width="224" height="52" rx="18" fill="{band}"/>'
+         f'<circle cx="0" cy="-150" r="30" fill="{band}"/>')
+    if worn:
+        for px, py in ((-60, -80), (30, -100), (70, -64), (-20, -60), (-80, -20), (60, -20), (10, -158)):
+            g += f'<circle cx="{px}" cy="{py}" r="6" fill="#fff" stroke-width="2.5"/>'
+    return g + '</g>'
+
+
+def tree_with(x, y, s=1.0, topper=''):
+    """꼭대기 별 대신 topper 를 단 크리스마스 나무. topper 는 (x, y - 430*s) 근처에 그린 svg."""
+    return xmas_tree(x, y, s) + topper
