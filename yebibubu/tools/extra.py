@@ -907,3 +907,24 @@ def beanie(x, y, s=1.0, col='#E06C7A', band='#F7C8D2', rot=0, worn=False):
 def tree_with(x, y, s=1.0, topper=''):
     """꼭대기 별 대신 topper 를 단 크리스마스 나무. topper 는 (x, y - 430*s) 근처에 그린 svg."""
     return xmas_tree(x, y, s) + topper
+
+
+def pillow(x, y, w=300, h=170, col='#FFFFFF', rot=0, label=''):
+    """푹신한 베개. (x, y) 가운데."""
+    hw, hh = w / 2, h / 2
+    g = (f'<g transform="translate({x} {y}) rotate({rot})" stroke="{INK}" stroke-width="5" stroke-linejoin="round">'
+         f'<path d="M{-hw} {-hh + 20} Q {-hw + 10} {-hh - 6} {-hw + 40} {-hh} Q 0 {-hh + 18} {hw - 40} {-hh} '
+         f'Q {hw - 10} {-hh - 6} {hw} {-hh + 20} Q {hw - 14} 0 {hw} {hh - 20} Q {hw - 10} {hh + 6} {hw - 40} {hh} '
+         f'Q 0 {hh - 18} {-hw + 40} {hh} Q {-hw + 10} {hh + 6} {-hw} {hh - 20} Q {-hw + 14} 0 {-hw} {-hh + 20} Z" fill="{col}"/>'
+         f'<path d="M{-hw + 50} {-hh + 40} Q 0 {-hh + 56} {hw - 50} {-hh + 40}" fill="none" stroke-width="3" opacity=".4"/></g>')
+    return g + (T(x, y + 14, label, h * .22, 'j', '#B05A6E') if label else '')
+
+
+def suitcase_bulge(x, y, w=320, h=240, col='#96B4EE'):
+    """터질 듯 부푼 캐리어. (x, y) 왼쪽 위."""
+    return (f'<g stroke="{INK}" stroke-width="5" stroke-linejoin="round">'
+            f'<path d="M{x + w * .35} {y - 10} v -40 h {w * .3} v 40" fill="none" stroke-width="8"/>'
+            f'<path d="M{x + 20} {y} Q {x + w / 2} {y - 50} {x + w - 20} {y} Q {x + w + 30} {y + h / 2} {x + w - 20} {y + h} '
+            f'L {x + 20} {y + h} Q {x - 30} {y + h / 2} {x + 20} {y} Z" fill="{col}"/>'
+            f'<path d="M{x - 6} {y + h * .45} Q {x + w / 2} {y + h * .38} {x + w + 6} {y + h * .45}" fill="none" stroke-width="4" stroke-dasharray="10 8"/>'
+            f'<circle cx="{x + 40}" cy="{y + h + 14}" r="14" fill="#555"/><circle cx="{x + w - 40}" cy="{y + h + 14}" r="14" fill="#555"/></g>')
