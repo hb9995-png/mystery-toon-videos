@@ -1,0 +1,2 @@
+Apple, "Batteries - Maximizing Performance" https://www.apple.com/batteries/maximizing-performance/ (편한 온도 16~22°C, 35°C 넘는 환경은 배터리 용량 영구 손상 가능, 뜨거운 곳에 보관만 해도 손상, 일부 케이스 낀 채 충전 시 과열 → 뜨거우면 케이스 빼고 충전)
+Apple Support, "Understand Thermally Limited Charging on iPhone" https://support.apple.com/guide/iphone/understand-thermally-limited-charging-iph3006fbee4/ios (고온·저온에서 배터리 보호 위해 충전 제한)
