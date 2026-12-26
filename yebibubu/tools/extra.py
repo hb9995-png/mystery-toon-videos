@@ -928,3 +928,45 @@ def suitcase_bulge(x, y, w=320, h=240, col='#96B4EE'):
             f'L {x + 20} {y + h} Q {x - 30} {y + h / 2} {x + 20} {y} Z" fill="{col}"/>'
             f'<path d="M{x - 6} {y + h * .45} Q {x + w / 2} {y + h * .38} {x + w + 6} {y + h * .45}" fill="none" stroke-width="4" stroke-dasharray="10 8"/>'
             f'<circle cx="{x + 40}" cy="{y + h + 14}" r="14" fill="#555"/><circle cx="{x + w - 40}" cy="{y + h + 14}" r="14" fill="#555"/></g>')
+
+
+def lock_icon(x, y, s=1.0, col='#E06C7A'):
+    """자물쇠 아이콘. x, y 는 몸통 가운데."""
+    return (f'<path d="M{x - 26 * s} {y - 20 * s} v {-22 * s} a {26 * s} {26 * s} 0 0 1 {52 * s} 0 v {22 * s}" fill="none" stroke="{INK}" stroke-width="{8 * s}"/>'
+            f'<rect x="{x - 40 * s}" y="{y - 22 * s}" width="{80 * s}" height="{64 * s}" rx="{10 * s}" fill="{col}" stroke="{INK}" stroke-width="{5 * s}"/>'
+            f'<circle cx="{x}" cy="{y + 6 * s}" r="{8 * s}" fill="{INK}"/>')
+
+
+def locked_phone(x, y, w=300, h=520, label='절대 금지'):
+    """잠긴 앨범이 뜬 휴대폰."""
+    cx = x + w / 2
+    inner = (lock_icon(cx, y + h * .42, w / 300 * 1.3)
+             + T(cx, y + h * .68, label, w * .14, 'j', ROSE)
+             + T(cx, y + h * .80, '비밀번호 입력', w * .09, 'g', '#7A6262'))
+    return phone(x, y, w, h, '#F3EEF6', inner)
+
+
+def photo_grid(x, y, w, h, cols=4, rows=3, seed=5):
+    """작은 사진 썸네일 격자(웃는 얼굴 동그라미)."""
+    import random
+    r = random.Random(seed); out = ''
+    gw = w / cols; gh = h / rows
+    for i in range(rows):
+        for j in range(cols):
+            px = x + j * gw + 6; py = y + i * gh + 6
+            bg = r.choice(['#FFD0D6', '#CFE3F7', '#FFF0B8', '#D8F0CF', '#EADCF7'])
+            out += f'<rect x="{px}" y="{py}" width="{gw - 12}" height="{gh - 12}" rx="8" fill="{bg}" stroke="{INK}" stroke-width="3"/>'
+            fx = px + (gw - 12) / 2; fy = py + (gh - 12) * .5; fr = min(gw, gh) * .22
+            out += (f'<circle cx="{fx}" cy="{fy}" r="{fr}" fill="#FFFFFF" stroke="{INK}" stroke-width="3"/>'
+                    f'<path d="M{fx - fr * .45} {fy + fr * .2} q {fr * .45} {fr * .45} {fr * .9} 0" fill="none" stroke="{INK}" stroke-width="3"/>')
+    return out
+
+
+def projector_screen(x, y, w=700, h=440, inner='', title=''):
+    """식장 스크린. inner 는 화면 안 그림."""
+    s = (f'<rect x="{x - 20}" y="{y - 30}" width="{w + 40}" height="30" rx="12" fill="#8A8494" stroke="{INK}" stroke-width="5"/>'
+         f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#FFFDF8" stroke="{INK}" stroke-width="6"/>' + inner)
+    if title:
+        s += f'<rect x="{x + 30}" y="{y + h - 90}" width="{w - 60}" height="70" rx="35" fill="#fff" stroke="{INK}" stroke-width="4"/>'
+        s += T(x + w / 2, y + h - 42, title, 40, 'j', ROSE)
+    return s
