@@ -970,3 +970,36 @@ def projector_screen(x, y, w=700, h=440, inner='', title=''):
         s += f'<rect x="{x + 30}" y="{y + h - 90}" width="{w - 60}" height="70" rx="35" fill="#fff" stroke="{INK}" stroke-width="4"/>'
         s += T(x + w / 2, y + h - 42, title, 40, 'j', ROSE)
     return s
+
+
+def succulent(x, y, s=1.0, droopy=False, col='#F7C8D2'):
+    """작은 다육이 화분. (x, y) 는 화분 아래 가운데. droopy=True 면 시들한 모습."""
+    leaf = '#A9C98F' if droopy else '#7FC58F'
+    if droopy:
+        leaves = ('M0 -110 q -60 0 -80 40 q 40 0 80 -40 z M0 -110 q 60 0 80 40 q -40 0 -80 -40 z'
+                  ' M0 -110 q -20 -50 -60 -60 q 10 40 60 60 z M0 -110 q 20 -50 60 -60 q -10 40 -60 60 z')
+    else:
+        leaves = ('M0 -110 q -70 -20 -80 -70 q 50 0 80 70 z M0 -110 q 70 -20 80 -70 q -50 0 -80 70 z'
+                  ' M0 -110 q -30 -60 -10 -120 q 30 50 10 120 z M0 -110 q 30 -60 10 -120 q -30 50 -10 120 z'
+                  ' M0 -110 q -60 10 -90 -10 q 40 -30 90 10 z M0 -110 q 60 10 90 -10 q -40 -30 -90 10 z')
+    return (f'<g transform="translate({x} {y}) scale({s})" stroke="{INK}" stroke-width="5" stroke-linejoin="round">'
+            f'<path d="{leaves}" fill="{leaf}"/>'
+            f'<path d="M-70 -110 h 140 l -16 110 h -108 z" fill="{col}"/>'
+            f'<path d="M-76 -110 h 152 v -18 h -152 z" fill="{col}"/></g>')
+
+
+def pot_bottom(x, y, r=150, text='', size=34):
+    """뒤집은 화분 밑면. 가운데 물구멍과 손글씨."""
+    return (f'<circle cx="{x}" cy="{y}" r="{r}" fill="#F7C8D2" stroke="{INK}" stroke-width="6"/>'
+            f'<circle cx="{x}" cy="{y}" r="{r - 22}" fill="none" stroke="{INK}" stroke-width="3" stroke-dasharray="10 8"/>'
+            f'<circle cx="{x}" cy="{y - r * .55}" r="14" fill="#7A6262" stroke="{INK}" stroke-width="3"/>'
+            + (T(x, y + 5, text, size, 'g', '#5A3D3D') if text else ''))
+
+
+def moving_truck(x, y, s=1.0, col='#96B4EE'):
+    """이삿짐 트럭. (x, y) 는 바퀴 아래 왼쪽."""
+    return (f'<g transform="translate({x} {y}) scale({s})" stroke="{INK}" stroke-width="6" stroke-linejoin="round">'
+            f'<rect x="0" y="-330" width="420" height="270" fill="#fff"/>'
+            f'<path d="M420 -230 h 110 l 60 90 v 80 h -170 z" fill="{col}"/>'
+            f'<path d="M440 -210 h 80 l 40 60 h -120 z" fill="#CFE9FF"/>'
+            f'<circle cx="100" cy="-40" r="44" fill="#4E4A5A"/><circle cx="500" cy="-40" r="44" fill="#4E4A5A"/></g>')
