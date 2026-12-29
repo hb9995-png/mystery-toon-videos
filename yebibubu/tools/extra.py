@@ -1003,3 +1003,22 @@ def moving_truck(x, y, s=1.0, col='#96B4EE'):
             f'<path d="M420 -230 h 110 l 60 90 v 80 h -170 z" fill="{col}"/>'
             f'<path d="M440 -210 h 80 l 40 60 h -120 z" fill="#CFE9FF"/>'
             f'<circle cx="100" cy="-40" r="44" fill="#4E4A5A"/><circle cx="500" cy="-40" r="44" fill="#4E4A5A"/></g>')
+
+
+def milk_carton(x, y, s=1.0, col='#F7A8BA', label='딸기'):
+    """작은 딸기우유 팩(지붕 모양). (x, y) 는 팩 바닥 가운데."""
+    return (f'<g transform="translate({x} {y}) scale({s})" stroke="{INK}" stroke-width="5" stroke-linejoin="round">'
+            f'<path d="M-40 0 V -110 L -40 -110 L 0 -150 L 40 -110 V 0 Z" fill="#fff"/>'
+            f'<path d="M-40 -110 L 0 -150 L 40 -110 Z" fill="{col}"/>'
+            f'<rect x="-40" y="-90" width="80" height="60" fill="{col}"/>'
+            f'<circle cx="0" cy="-60" r="14" fill="#E2574C" stroke-width="3"/></g>')
+
+
+def fridge_open(x, y, w=420, h=560, inner=''):
+    """문이 열린 냉장고(정면). (x, y) 왼쪽 위. 선반 2개, inner 는 안쪽 그림."""
+    return (f'<g stroke="{INK}" stroke-width="5" stroke-linejoin="round">'
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="22" fill="#E8EEF3"/>'
+            f'<rect x="{x + 24}" y="{y + 24}" width="{w - 48}" height="{h - 48}" rx="10" fill="#FFF9E6"/>'
+            f'<path d="M{x + 24} {y + h * .38} H {x + w - 24} M{x + 24} {y + h * .7} H {x + w - 24}" stroke="#C9D6E0" stroke-width="7"/>'
+            f'<path d="M{x + w} {y + 10} L {x + w + 120} {y + 50} V {y + h - 50} L {x + w} {y + h - 10} Z" fill="#DDE5EC"/></g>'
+            + inner)
