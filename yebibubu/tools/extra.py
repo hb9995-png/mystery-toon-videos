@@ -1022,3 +1022,31 @@ def fridge_open(x, y, w=420, h=560, inner=''):
             f'<path d="M{x + 24} {y + h * .38} H {x + w - 24} M{x + 24} {y + h * .7} H {x + w - 24}" stroke="#C9D6E0" stroke-width="7"/>'
             f'<path d="M{x + w} {y + 10} L {x + w + 120} {y + 50} V {y + h - 50} L {x + w} {y + h - 10} Z" fill="#DDE5EC"/></g>'
             + inner)
+
+
+def paint_roller(x, y, s=1.0, rot=-20, col='#8FD9C4'):
+    """페인트 롤러. (x, y) 는 손잡이 끝."""
+    return (f'<g transform="translate({x} {y}) rotate({rot}) scale({s})" stroke="{INK}" stroke-width="5" stroke-linejoin="round">'
+            f'<rect x="-12" y="-20" width="24" height="90" rx="10" fill="#E2574C"/>'
+            f'<path d="M0 -20 V -110 H 70 V -140" fill="none"/>'
+            f'<rect x="-10" y="-190" width="160" height="56" rx="20" fill="{col}"/></g>')
+
+
+def paint_can(x, y, w=150, h=130, col='#8FD9C4', label=''):
+    """페인트 통. (x, y) 는 바닥 가운데."""
+    return (f'<g stroke="{INK}" stroke-width="5" stroke-linejoin="round">'
+            f'<rect x="{x - w / 2}" y="{y - h}" width="{w}" height="{h}" rx="10" fill="#DDE5EC"/>'
+            f'<ellipse cx="{x}" cy="{y - h}" rx="{w / 2}" ry="18" fill="{col}"/>'
+            f'<path d="M{x - w / 2 + 6} {y - h + 30} q 20 30 0 50" fill="{col}"/>'
+            f'<rect x="{x - w / 2 + 18}" y="{y - h + 45}" width="{w - 36}" height="{h - 70}" rx="6" fill="#fff"/></g>'
+            + (T(x, y - h / 2 + 22, label, 30, 'j', INK) if label else ''))
+
+
+def swatch_fan(x, y, s=1.0, cols=('#8FD9C4', '#8FD9C4', '#7FCFB8', '#9EE0CD', '#8FD9C4')):
+    """색 견본 부채. (x, y) 는 고정 핀."""
+    out = f'<g transform="translate({x} {y}) scale({s})" stroke="{INK}" stroke-width="4" stroke-linejoin="round">'
+    n = len(cols)
+    for i, c in enumerate(cols):
+        a = -40 + i * (80 / max(1, n - 1))
+        out += f'<g transform="rotate({a})"><rect x="-26" y="-240" width="52" height="240" rx="8" fill="#fff"/><rect x="-20" y="-232" width="40" height="150" rx="5" fill="{c}"/></g>'
+    return out + f'<circle cx="0" cy="-10" r="12" fill="#C9A07A"/></g>'
